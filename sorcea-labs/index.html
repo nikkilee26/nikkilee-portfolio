@@ -50,7 +50,7 @@ setTimeout(() => document.documentElement.classList.remove('wait'), 3000);
     <img src="../assets/sorcea/mockup-about.png" alt="Redesigned Sorcea Labs about section with stacked stat cards" width="886" height="563">
   </div>
 
-  <section class="glance" aria-label="At a glance">
+  <section class="glance rows" aria-label="At a glance">
     <div><h2>The product</h2><p>Sorcea Labs gives skincare brands real-time, consumer-driven insight into what shoppers want, how they see products, and where the market has room to grow.</p></div>
     <div><h2>The challenge</h2><p>After rebranding from SearchOwl, the site had to earn the trust of beauty partners and feel both tech and beauty driven. The original had no narrative and never connected the two.</p></div>
     <div><h2>What I drove</h2><p>Scroll storytelling, motion design, and Claude-assisted prototyping.</p></div>
@@ -76,7 +76,7 @@ setTimeout(() => document.documentElement.classList.remove('wait'), 3000);
       <section id="research"><p class="label">RESEARCH</p>
         <h2>What makes a site feel tech or beauty forward?</h2>
         <p>I studied beauty and tech websites for my 2025 version, then did it again for this one. Three patterns stood out.</p>
-        <dl class="trio">
+        <dl class="rows">
           <div><dt>Beauty is color</dt><dd>Soft greens, blues, and light creams set a beauty narrative.</dd></div>
           <div><dt>Tech is proof</dt><dd>Numbers and product screens signal technology.</dd></div>
           <div><dt>Scroll is pace</dt><dd>These sites use progressive disclosure to reveal one idea at a time.</dd></div>
@@ -86,13 +86,13 @@ setTimeout(() => document.documentElement.classList.remove('wait'), 3000);
 
       <section id="approach"><p class="label">APPROACH</p>
         <h2>Three principles turned one long page into a story.</h2>
-        <ol class="rules">
+        <ol class="rows">
           <li><h3>Reveal, don’t overwhelm</h3><p>Introduce information one idea at a time.</p></li>
           <li><h3>Use motion to guide attention</h3><p>Movement sets the hierarchy and leads you to the next idea.</p></li>
           <li><h3>Balance movement with restraint</h3><p>Let one thing move at a time so people can still read.</p></li>
         </ol>
         <h3 class="sub-h">Each section of the page has one job</h3>
-        <dl class="plot">
+        <dl class="plot rows">
           <div><dt>Hero</dt><dd><b>The promise.</b> Data as nuanced as your skin.</dd></div>
           <div><dt>About</dt><dd><b>The proof.</b> Numbers reveal one at a time.</dd></div>
           <div><dt>Sorcea app</dt><dd><b>The source.</b> Where the data comes from.</dd></div>
@@ -103,9 +103,11 @@ setTimeout(() => document.documentElement.classList.remove('wait'), 3000);
 
       <section id="design"><p class="label">FINAL DESIGN</p>
         <h2>Every idea gets its own moment.</h2>
-        <figure><video src="../assets/sorcea/redesign-cards.mp4" poster="../assets/sorcea/redesign-cards-poster.jpg" width="1920" height="984" muted loop playsinline preload="none" aria-label="Cards stacking on top of each other as the page scrolls"></video><figcaption><h3>Progressive reveal</h3><p>Cards stack one by one as you scroll.</p></figcaption></figure>
-        <figure><img src="../assets/sorcea/solution-insight.jpg" alt="Headline with a hand holding a serum bottle layered on top" width="1800" height="804" loading="lazy"><figcaption><h3>Layered depth</h3><p>The image rises over the headline, so the message and the product share the screen.</p></figcaption></figure>
-        <figure><img src="../assets/sorcea/solution-app.jpg" alt="Sorcea app shown on a phone beside its introduction" width="1800" height="804" loading="lazy"><figcaption><h3>Product first</h3><p>A real app screen shows where the data comes from.</p></figcaption></figure>
+        <div class="deck">
+          <figure style="--i:0"><h3>Progressive reveal</h3><video src="../assets/sorcea/redesign-cards.mp4" poster="../assets/sorcea/redesign-cards-poster.jpg" width="1920" height="984" muted loop playsinline preload="none" aria-label="Cards stacking on top of each other as the page scrolls"></video><figcaption>Cards stack one by one as you scroll.</figcaption></figure>
+          <figure style="--i:1"><h3>Layered depth</h3><img class="low" src="../assets/sorcea/solution-insight.jpg" alt="Headline with a hand holding a serum bottle layered on top" width="1800" height="804" loading="lazy"><figcaption>The image rises over the headline, so the message and the product share the screen.</figcaption></figure>
+          <figure style="--i:2"><h3>Product first</h3><img src="../assets/sorcea/solution-app.jpg" alt="Sorcea app shown on a phone beside its introduction" width="1800" height="804" loading="lazy"><figcaption>A real app screen shows where the data comes from.</figcaption></figure>
+        </div>
         <p>I mocked it up in Figma, then built the motion through Claude-assisted development. The hardest part was pacing: when to keep scrolling and when to hold.</p>
       </section>
 
@@ -114,7 +116,7 @@ setTimeout(() => document.documentElement.classList.remove('wait'), 3000);
         <p>The first time around, I mostly focused on the design itself. As websites have evolved, motion has become a big part of the experience too, and that is what motivated me to redesign Sorcea Labs again.</p>
         <h3 class="sub-h">What I’d measure if it launched</h3>
         <p>This is an independent redesign, so there are no shipped numbers. These are the questions I would test first.</p>
-        <dl class="quad">
+        <dl class="rows">
           <div><dt>Comprehension</dt><dd>Do visitors understand what the product does, and faster?</dd></div>
           <div><dt>Scroll engagement</dt><dd>Do people keep scrolling through the story, or drop off?</dd></div>
           <div><dt>Accessibility</dt><dd>Does the reduced-motion version still tell the story?</dd></div>
