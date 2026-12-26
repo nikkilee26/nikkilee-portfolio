@@ -26,7 +26,7 @@ h1,h2,p,ul,dl,dd{margin:0;padding:0;font-weight:400}ul{list-style:none}
 /* cursor highlight, from the current site */
 .glow{position:absolute;left:0;top:0;width:min(46vw,680px);aspect-ratio:1;border-radius:50%;z-index:-1;pointer-events:none;will-change:transform;
   background:radial-gradient(closest-side,var(--glow),color-mix(in srgb,var(--glow) 62%,transparent) 32%,color-mix(in srgb,var(--glow) 22%,transparent) 64%,transparent)}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overscroll-behavior-y:none}   /* no rubber-band at the top or bottom, which would show what is behind the page */
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .wait :is(#top,#page,#first,#track){visibility:hidden}
 /* full nav: at the top of the page, and whenever you scroll up */
