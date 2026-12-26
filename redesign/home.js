@@ -1,7 +1,7 @@
 import { $, $$, calm, clamp, span, mix, inOut, out, split, lineBreaks, env, run } from './core.js';
 
 const rows = $$('#rail li').map(li => ({ li, letters: split($('button span', li)) }));
-const cases = $$('.case').map(el => ({ el, cap: $('.cap', el), shot: $('.shot', el), img: $('.crop>img', el), copy: $('.copy', el), dots: $$('.dot,.neg', el), text: $('.copy', el).textContent.trim() }));
+const cases = $$('.case').map(el => ({ el, cap: $('.cap', el), shot: $('.shot', el), img: $('.crop>video', el), copy: $('.copy', el), dots: $$('.dot,.neg', el), text: $('.copy', el).textContent.trim() }));
 const work = $('#work'), rail = $('#rail'), label = $('#rail h2'), veil = $('#veil'), hero = $('#hero');
 
 /* ---------- measure ---------- */
@@ -90,6 +90,12 @@ rail.addEventListener('click', e => {
   const c = cases[b.dataset.i];
   scrollTo({ top: c.y - (H - c.h) * .42, behavior: calm ? 'auto' : 'smooth' });
 });
+
+/* ---------- looping covers: each plays while it is on screen, and stays a still with reduced motion ---------- */
+if (!calm) {
+  const watch = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => { if (isIntersecting) v.play().catch(() => {}); else v.pause(); }), { rootMargin: '200px 0px' });
+  cases.forEach(c => watch.observe(c.img));
+}
 
 /* ---------- New York clock ---------- */
 const clock = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', second: '2-digit' });

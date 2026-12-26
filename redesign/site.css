@@ -109,7 +109,7 @@ h1 .r{display:block;white-space:nowrap;font:400 var(--f)/1 var(--serif);margin-t
 .crop{display:block;height:100%;overflow:clip}
 /* the hover area reaches a little past the image, and the arrow circle stands in for the cursor */
 @media(hover:hover){.shot::after{content:"";position:absolute;inset:-32px}.shot.on{cursor:none}}
-.crop img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
+.crop video{width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
 .txt{padding-top:calc(var(--label)*1.3 + 1em)}
 .copy{line-height:1.05}
 .ln{display:block;white-space:nowrap}
