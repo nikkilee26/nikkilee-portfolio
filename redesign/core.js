@@ -89,12 +89,15 @@ function drawGlow(dt) {
   });
 }
 
-/* ---------- Back and reload return you to where you were: the browser tries before the page has its full height ---------- */
+/* ---------- Back returns you to where you were; a refresh or a new visit starts at the top ---------- */
+// each page's <head> switches off the browser's own scroll memory, which would also apply to a refresh
 const spot = 'y:' + location.pathname, how = performance.getEntriesByType('navigation')[0]?.type;
 addEventListener('pagehide', () => { try { sessionStorage.setItem(spot, scrollY); } catch {} });
+const lastSpot = () => { try { return +sessionStorage.getItem(spot) || 0; } catch { return 0; } };
+addEventListener('pageshow', e => { if (e.persisted) scrollTo({ top: lastSpot(), behavior: 'instant' }); });
 function comeBack() {
-  let y = 0; try { y = +sessionStorage.getItem(spot); } catch {}
-  if (!y || location.hash || (how !== 'back_forward' && how !== 'reload')) return;
+  const y = how === 'back_forward' ? lastSpot() : 0;
+  if (!y) return;
   let moved = false; ['wheel', 'touchstart', 'keydown'].forEach(e => addEventListener(e, () => { moved = true; }, { once: true, passive: true }));
   const go = () => { if (!moved) scrollTo({ top: y, behavior: 'instant' }); };
   go(); if (document.readyState !== 'complete') addEventListener('load', () => requestAnimationFrame(go), { once: true });

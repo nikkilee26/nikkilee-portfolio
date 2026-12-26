@@ -1,5 +1,5 @@
-import { $, $$, calm, clamp, span, mix, inOut, out, split, lineBreaks, env, run } from './core.js';
-import { arrow, loops } from './covers.js';
+import { $, $$, calm, clamp, span, mix, inOut, out, split, lineBreaks, env, run } from './core.js?v=2026-12-26b';
+import { arrow, loops } from './covers.js?v=2026-12-26b';
 
 const rows = $$('#rail li').map(li => ({ li, letters: split($('button span', li)) }));
 const cases = $$('.case').map(el => ({ el, cap: $('.cap', el), shot: $('.shot', el), img: $('.crop>video', el), copy: $('.copy', el), text: $('.copy', el).textContent.trim() }));

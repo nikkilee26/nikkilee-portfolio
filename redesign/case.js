@@ -1,6 +1,6 @@
-import { $, $$, calm, at, run, enterPage } from './core.js';
-import { arrow, loops } from './covers.js';
-import { para, light } from './reveal.js';
+import { $, $$, calm, at, run, enterPage } from './core.js?v=2026-12-26b';
+import { arrow, loops } from './covers.js?v=2026-12-26b';
+import { para, light } from './reveal.js?v=2026-12-26b';
 
 /* ---------- case studies: chapter list, video chapters, the insight line and the next-project covers ---------- */
 const page = $('#case'), steps = $$('.shot').map(arrow);
@@ -20,6 +20,10 @@ function drawFilm() {
 }
 
 const links = $$('.rail a').map(a => ({ a, sec: $(a.hash) }));
+// chapter links and Back to top scroll without adding to the address, so a refresh still starts at the top
+const glideTo = (top, el) => { scrollTo({ top, behavior: calm ? 'auto' : 'smooth' }); el.tabIndex = -1; el.focus({ preventScroll: true }); };
+links.forEach(l => l.a.addEventListener('click', e => { e.preventDefault(); glideTo(at(l.sec) - parseFloat(getComputedStyle(l.sec).scrollMarginTop), l.sec); }));
+$$('.totop').forEach(b => b.addEventListener('click', () => glideTo(0, $('#open'))));
 const insights = $$('.insight').map(el => para(el, 0));
 const decks = $$('.deck');
 let y = scrollY, H = innerHeight;

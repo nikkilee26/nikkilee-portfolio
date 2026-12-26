@@ -7,8 +7,7 @@ Static HTML/CSS/JavaScript portfolio site for GitHub Pages.
 - `index.html`, `play/index.html`, `about/index.html` — Home, Play and About (2026 redesign)
 - `redesign/` — styles, scripts, fonts and images for those three pages
 - `sorcea-labs/index.html` — Sorcea Labs case study
-- `project-dialogue/index.html` — Project Dialogue case study
-- `transit-pal/index.html` — Transit Pal case study
+- Transit Pal and Project Dialogue are offline. Their pages and images are on the `archive-transit-pal-project-dialogue` branch
 - `beli/index.html` — Beli case study
 - `styles.css` — styling for the case study pages
 - `script.js` — case study pages: navigation, reveal animations, interactive cards, copy-email interaction, and current-year footer
@@ -38,3 +37,5 @@ Upload the contents of this folder to a GitHub repository. In the repository set
 The site has no build step. You can edit the HTML, CSS, and JavaScript directly. Keep the same folder structure so links like `assets/portfolio/thumb-sorcea.png` and `sorcea-labs/index.html` continue to work.
 
 Portfolio website updates
+
+The redesign's styles and scripts are loaded with a version, such as `site.css?v=2026-12-26b`. Change that version everywhere it appears (six pages, and the imports in `redesign/*.js`) whenever one of those files changes, so visitors never get a new page with old styles.

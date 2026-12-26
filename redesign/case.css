@@ -80,9 +80,16 @@ h3{margin:0}
 
 /* the story: chapter list on the left lights up as you read */
 .story{display:grid;grid-template-columns:27vw minmax(0,1fr);padding-top:clamp(110px,14vw,240px)}
-.rail ol{position:sticky!important;top:128px;font:400 clamp(24px,2.35vw,40px)/1.22 var(--serif)}
+.rail ol{font:400 clamp(24px,2.35vw,40px)/1.22 var(--serif)}
 .rail a{opacity:var(--idle);transition:opacity .4s}
 .rail a:hover{opacity:.85}.rail a[aria-current]{opacity:1}
+.rail .totop{margin-top:clamp(22px,2vw,34px)}
+.rail .hold{position:sticky;top:128px}
+.totop{display:inline-flex;align-items:center;gap:8px;font-size:var(--body);line-height:1.3;letter-spacing:-.02em;padding:6px 0}
+.totop span{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s var(--ease);padding-bottom:2px}.totop:hover span{background-size:100% 1px}
+.totop svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s var(--ease)}.totop:hover svg{transform:translateY(-3px)}
+:is(#open,.chapters section):focus{outline:none}
+.next .bar{margin-bottom:0}
 .chapters{display:grid;gap:clamp(110px,13vw,220px);font-size:var(--read);line-height:1.42}
 .chapters section{scroll-margin-top:118px}
 .chapters section>.label{display:none}
@@ -157,7 +164,7 @@ h3{margin:0}
   .flows figure{display:block}.flows h3{margin-top:18px}.flows .pill{height:46px;padding:0 15px;font-size:14px;white-space:nowrap}
   #case .chapters .duo img{width:100%}.duo{column-gap:18px}
   #case .weigh>*{grid-template-columns:1fr;row-gap:12px}  .stage{margin-inline:calc(var(--pad)*-1);aspect-ratio:1/1}.stage img{width:78%}.stage img:first-child{left:-6%;top:9%}.stage img:last-child{right:-6%;top:46%}
-  .bar{flex-direction:column;align-items:flex-start}
+  .flows .bar,.tour .bar{flex-direction:column;align-items:flex-start}
   .tour video{margin-inline:calc(var(--pad)*-1);width:100vw!important;max-width:none}
   .tour ol{grid-template-columns:1fr;gap:0;margin-top:20px!important}.tour button{padding:12px 0 14px}.tour button span{margin-top:3px}
   body{--col:auto}.pair{grid-template-columns:1fr}

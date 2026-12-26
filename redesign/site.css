@@ -16,7 +16,9 @@ h1,h2,p,ul,dl,dd{margin:0;padding:0;font-weight:400}ul{list-style:none}
 .label{font-size:var(--label)}
 #blurb,#meta dd,.copy,#words,#more,#top p,footer div>:not(.label){letter-spacing:-.02em}
 /* animated headings: each word is a window that ends just under its descenders, so letters rise into view from behind a hidden edge */
-.w{display:inline-block;white-space:nowrap;clip-path:inset(-.25em -.25em -.08em)}.l{display:inline-block}
+.w{display:inline-block;white-space:nowrap;clip-path:inset(-.25em -.25em -.08em)}
+/* the padding takes up no room: Safari trims a moving letter to its own box, and italics lean out of theirs */
+.l{display:inline-block;padding:.22em;margin:-.22em}
 .line{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s var(--ease);padding-bottom:3px}
 .line:hover{background-size:100% 1px}
 .ground{position:relative;overflow:clip;isolation:isolate;background:var(--bg);color:var(--ink)}
