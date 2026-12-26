@@ -1,5 +1,6 @@
-import { $, calm, span, at, run, enterPage } from './core.js?v=2026-12-26d';
-import { para, light } from './reveal.js?v=2026-12-26d';
+import { $, calm, span, at, run, enterPage } from './core.js?v=2026-12-26e';
+import { appear } from './appear.js?v=2026-12-26e';
+import { para, light } from './reveal.js?v=2026-12-26e';
 
 /* ---------- about: text wipes from gold to green, in step with the scroll ---------- */
 const me = $('#me'), words = $('#words');
@@ -21,3 +22,4 @@ function drawMe(dt) {
 }
 
 run({ measure: measureMe, draw: drawMe, enter: () => enterPage(me) });
+appear();

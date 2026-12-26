@@ -1,4 +1,4 @@
-import { calm, clamp, span, mix } from './core.js?v=2026-12-26d';
+import { calm, clamp, span, mix } from './core.js?v=2026-12-26e';
 
 /* ---------- text that wipes from pale to dark, in step with the scroll ---------- */
 const EDGE = 24;                             // letters that sit in the gradient at once, as in the Figma frame

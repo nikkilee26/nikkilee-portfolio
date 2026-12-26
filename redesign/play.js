@@ -1,4 +1,5 @@
-import { $, $$, calm, clamp, span, out, isPhone, at, run, enterPage } from './core.js?v=2026-12-26d';
+import { $, $$, calm, clamp, span, out, isPhone, at, run, enterPage } from './core.js?v=2026-12-26e';
+import { appear } from './appear.js?v=2026-12-26e';
 
 /* ---------- a wall you walk along: scrolling down moves it sideways ---------- */
 { // the intro loads in one word after another
@@ -59,3 +60,4 @@ addEventListener('keydown', e => {
 });
 
 run({ measure: measurePlay, draw: drawPlay, enter: () => enterPage(fun) });
+appear();

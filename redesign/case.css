@@ -53,7 +53,6 @@ h3{margin:0}
 .duo h3+p{margin-top:.35em}
 .flows figure{display:grid;grid-template-columns:23.5vw minmax(0,1fr);column-gap:clamp(16px,1.9vw,34px);align-items:end}
 #case .flows video{border-radius:14%/6.6%}.beli #case .flows video{border-radius:17%/8.4%}
-#case .flows video[src*=poll]{width:93%}      /* a slightly narrower phone: matches the height of the one beside it */
 .flows p{font-size:var(--read);line-height:1.42}
 .flows .pill{display:inline-flex;margin-top:18px}
 

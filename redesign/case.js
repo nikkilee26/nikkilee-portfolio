@@ -1,6 +1,7 @@
-import { $, $$, calm, at, run, enterPage } from './core.js?v=2026-12-26d';
-import { arrow, loops } from './covers.js?v=2026-12-26d';
-import { para, light } from './reveal.js?v=2026-12-26d';
+import { $, $$, calm, at, run, enterPage } from './core.js?v=2026-12-26e';
+import { appear } from './appear.js?v=2026-12-26e';
+import { arrow, loops } from './covers.js?v=2026-12-26e';
+import { para, light } from './reveal.js?v=2026-12-26e';
 
 /* ---------- case studies: chapter list, video chapters, the insight line and the next-project covers ---------- */
 const page = $('#case'), steps = $$('.shot').map(arrow);
@@ -48,3 +49,4 @@ run({ measure, enter: () => enterPage(page), draw(dt) {
   insights.forEach(p => light(p, y)); drawRail(); drawFilm(); steps.forEach(s => s(dt));
 } });
 new ResizeObserver(measure).observe(page);    // images arriving late can move the chapters
+appear();
