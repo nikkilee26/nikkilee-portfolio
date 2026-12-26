@@ -38,9 +38,10 @@ h3{margin:0}
 .stage{position:relative;margin-top:clamp(44px,5vw,90px);aspect-ratio:1120/560;overflow:clip;background:var(--panel)}
 .stage img{position:absolute;width:52%;height:auto}
 .stage img:first-child{left:4.5%;top:12%}.stage img:last-child{right:3%;top:35%}
-/* apps: two phones, running off the bottom edge */
-.phones img{width:25%}.phones img:first-child{left:23%;top:17%}.phones img:last-child{right:23%;top:8%}
-.beli .phones img:first-child{transform:rotate(-7deg);left:24%;top:12%}.beli .phones img:last-child{transform:rotate(8deg);right:24%;top:14%}
+/* apps: two whole phones, slightly staggered */
+.phones{aspect-ratio:1120/640}
+.phones img{width:22%}.phones img:first-child{left:25.5%;top:12.5%}.phones img:last-child{right:25.5%;top:6%}
+.beli .phones img:first-child{transform:rotate(-7deg);top:11.5%}.beli .phones img:last-child{transform:rotate(8deg);top:11.5%}
 
 /* recordings, side by side in the opening */
 .flows .duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.6vw,48px)}
@@ -145,7 +146,8 @@ h3{margin:0}
 @media(max-width:560px){
   #open{padding-top:calc(68px + 7svh)}
   .sub#case{--f:19.5vw}
-  .phones img{width:46%!important}.phones img:first-child{left:4%!important;top:20%!important}.phones img:last-child{right:4%!important;top:8%!important}
+  .phones img{width:39%!important}.phones img:first-child{left:8%!important;top:12%!important}.phones img:last-child{right:8%!important;top:5%!important}
+  .beli .phones img{top:9.5%!important}
   .flows .duo{grid-template-columns:1fr;gap:44px}.flows .screen{margin-inline:calc(var(--pad)*-1)}
   #case .weigh>*{grid-template-columns:1fr;row-gap:12px}#case .deck .screen img{width:52%;margin-left:-26%}
   .stage{margin-inline:calc(var(--pad)*-1);aspect-ratio:1/1}.stage img{width:78%}.stage img:first-child{left:-6%;top:9%}.stage img:last-child{right:-6%;top:46%}
