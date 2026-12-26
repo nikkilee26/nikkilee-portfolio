@@ -15,7 +15,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 h1,h2,p,ul,dl,dd{margin:0;padding:0;font-weight:400}ul{list-style:none}
 .label{font-size:var(--label)}
 #blurb,#meta dd,.copy,#words,#more,#top p,footer div>:not(.label){letter-spacing:-.02em}
-.w{display:inline-block;white-space:nowrap}.l{display:inline-block}
+/* animated headings: each word is a window that ends just under its descenders, so letters rise into view from behind a hidden edge */
+.w{display:inline-block;white-space:nowrap;clip-path:inset(-.25em -.25em -.08em)}.l{display:inline-block}
 .line{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s var(--ease);padding-bottom:3px}
 .line:hover{background-size:100% 1px}
 .ground{position:relative;overflow:clip;isolation:isolate;background:var(--bg);color:var(--ink)}
@@ -91,7 +92,7 @@ h1 .r{display:block;white-space:nowrap;font:400 var(--f)/1 var(--serif);margin-t
 .intro .l{animation-name:letter}
 .intro .draw::after,.intro .draw::before{animation:draw 1.2s var(--ease) both;animation-delay:calc(var(--d)*1ms)}
 .intro .glow{animation:fade 1.8s .5s both}
-@keyframes letter{from{transform:translateY(.62em) rotate(7deg);opacity:0}}
+@keyframes letter{from{transform:translateY(1.12em) rotate(7deg)}}
 @keyframes rise{from{transform:translateY(1.1em);opacity:0}}
 @keyframes draw{from{transform:scaleX(0)}}
 @keyframes fade{from{opacity:0}}

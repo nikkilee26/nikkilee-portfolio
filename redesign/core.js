@@ -58,7 +58,7 @@ function drawFoot() {
   if (r > 1) return;
   foot.forEach((l, i) => {
     const e = calm ? 1 : out(span(1 - r, .1 + i * .008, .4 + i * .008));
-    l.style.transform = `translateY(${(1 - e) * 70}px) rotate(${(1 - e) * 7}deg)`; l.style.opacity = e;
+    l.style.transform = `translateY(${((1 - e) * 1.12).toFixed(3)}em) rotate(${((1 - e) * 7).toFixed(2)}deg)`;
   });
 }
 
