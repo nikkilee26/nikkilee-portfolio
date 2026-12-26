@@ -1,7 +1,8 @@
 import { $, $$, calm, clamp, span, mix, inOut, out, split, lineBreaks, env, run } from './core.js';
+import { arrow, loops } from './covers.js';
 
 const rows = $$('#rail li').map(li => ({ li, letters: split($('button span', li)) }));
-const cases = $$('.case').map(el => ({ el, cap: $('.cap', el), shot: $('.shot', el), img: $('.crop>video', el), copy: $('.copy', el), dots: $$('.dot,.neg', el), text: $('.copy', el).textContent.trim() }));
+const cases = $$('.case').map(el => ({ el, cap: $('.cap', el), shot: $('.shot', el), img: $('.crop>video', el), copy: $('.copy', el), text: $('.copy', el).textContent.trim() }));
 const work = $('#work'), rail = $('#rail'), label = $('#rail h2'), veil = $('#veil'), hero = $('#hero');
 
 /* ---------- measure ---------- */
@@ -70,32 +71,13 @@ function drawWork(y) {
   const now = lit.filter(v => v > .5).length - 1;
   if (now !== current) { current = now; rows.forEach((r, i) => $('button', r.li).toggleAttribute('aria-current', i === now)); }
 }
-/* the arrow circle trails the cursor over an image, and rests where Figma has it for touch and keyboard */
-cases.forEach(c => {
-  const d = c.d = { on: false, x: 0, y: 0 };
-  const at = e => { const b = c.shot.getBoundingClientRect(); return [e.clientX - b.left - b.width * .894, e.clientY - b.top - b.height * .445]; };
-  c.shot.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { d.on = true; c.shot.classList.add('on'); d.px = e.clientX; d.py = e.clientY; [d.x, d.y] = at(e); } });
-  c.shot.addEventListener('pointermove', e => { if (d.on) { d.px = e.clientX; d.py = e.clientY; } });
-  c.shot.addEventListener('pointerleave', () => { d.on = false; c.shot.classList.remove('on'); });
-  d.step = dt => {
-    if (!d.on) return;
-    const [x, y] = at({ clientX: d.px, clientY: d.py }), k = calm ? 1 : 1 - Math.exp(-24 * dt);
-    d.x += (x - d.x) * k; d.y += (y - d.y) * k;
-    c.dots.forEach(el => { el.style.transform = `translate(${d.x.toFixed(1)}px,${d.y.toFixed(1)}px)`; });
-  };
-  c.shot.addEventListener('focus', () => { if (!d.on) c.dots.forEach(el => { el.style.transform = ''; }); });
-});
+cases.forEach(c => { c.step = arrow(c.shot); });
+loops(cases.map(c => c.img));
 rail.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const c = cases[b.dataset.i];
   scrollTo({ top: c.y - (H - c.h) * .42, behavior: calm ? 'auto' : 'smooth' });
 });
-
-/* ---------- looping covers: each plays while it is on screen, and stays a still with reduced motion ---------- */
-if (!calm) {
-  const watch = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => { if (isIntersecting) v.play().catch(() => {}); else v.pause(); }), { rootMargin: '200px 0px' });
-  cases.forEach(c => watch.observe(c.img));
-}
 
 /* ---------- New York clock ---------- */
 const clock = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', second: '2-digit' });
@@ -122,5 +104,5 @@ let y = scrollY;
 run({ measure, enter, draw(dt) {
   y = calm || Math.abs(scrollY - y) < .1 ? scrollY : y + (scrollY - y) * (1 - Math.exp(-12 * dt));
   if (y > top0 - H * 1.1) drawWork(y);
-  cases.forEach(c => c.d.step(dt));
+  cases.forEach(c => c.step(dt));
 } });

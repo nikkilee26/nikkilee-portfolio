@@ -1,0 +1,40 @@
+import { $, $$, calm, at, run, enterPage } from './core.js';
+import { arrow, loops } from './covers.js';
+import { para, light } from './reveal.js';
+
+/* ---------- case studies: chapter list, video chapters, the insight line and the next-project covers ---------- */
+const page = $('#case'), steps = $$('.shot').map(arrow);
+loops($$('video', page));
+
+// video chapters: click to jump, and a line that fills as each part plays
+const film = $('#tour'), parts = $$('.tour button').map(el => ({ el, from: +el.dataset.t }));
+parts.forEach(p => p.el.addEventListener('click', () => { film.currentTime = p.from; film.play().catch(() => {}); }));
+function drawFilm() {
+  if (!film) return;
+  const t = film.currentTime, end = film.duration || 30;
+  parts.forEach((p, i) => {
+    const to = parts[i + 1]?.from ?? end, on = t >= p.from && t < to;
+    p.el.classList.toggle('now', on);
+    p.el.style.setProperty('--p', on ? ((t - p.from) / (to - p.from)).toFixed(3) : 0);
+  });
+}
+
+const links = $$('.rail a').map(a => ({ a, sec: $(a.hash) }));
+const insights = $$('.insight').map(el => para(el, 0));
+let y = scrollY, H = innerHeight;
+function measure() {
+  H = innerHeight;
+  links.forEach(l => { l.y = at(l.sec); });
+  insights.forEach(p => { p.start = at(p.el) - H * .86; p.end = at(p.el) + p.el.offsetHeight - H * .5; });
+}
+let now = null;
+function drawRail() {
+  let i = 0; links.forEach((l, n) => { if (scrollY + H * .45 >= l.y) i = n; });
+  if (i !== now) { now = i; links.forEach((l, n) => n === i ? l.a.setAttribute('aria-current', 'true') : l.a.removeAttribute('aria-current')); }
+}
+
+run({ measure, enter: () => enterPage(page), draw(dt) {
+  y = calm ? scrollY : y + (scrollY - y) * (1 - Math.exp(-7 * dt));
+  insights.forEach(p => light(p, y)); drawRail(); drawFilm(); steps.forEach(s => s(dt));
+} });
+new ResizeObserver(measure).observe(page);    // images arriving late can move the chapters
