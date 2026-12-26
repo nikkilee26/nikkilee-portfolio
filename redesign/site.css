@@ -30,6 +30,7 @@ h1,h2,p,ul,dl,dd{margin:0;padding:0;font-weight:400}ul{list-style:none}
 /* cursor highlight, from the current site */
 .glow{position:absolute;left:0;top:0;width:min(46vw,680px);aspect-ratio:1;border-radius:50%;z-index:-1;pointer-events:none;will-change:transform;
   background:radial-gradient(closest-side,var(--glow),color-mix(in srgb,var(--glow) 62%,transparent) 32%,color-mix(in srgb,var(--glow) 22%,transparent) 64%,transparent)}
+@media(hover:none) and (max-width:560px){.glow{width:108vw}}
 html{scroll-behavior:smooth;overscroll-behavior-y:none}   /* no rubber-band at the top or bottom, which would show what is behind the page */
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .wait :is(#top,#page,#first,#track){visibility:hidden}
@@ -75,7 +76,7 @@ html{scroll-behavior:smooth;overscroll-behavior-y:none}   /* no rubber-band at t
 h1{display:contents}
 h1 .r{display:block;white-space:nowrap;font:400 var(--f)/1 var(--serif);margin-top:calc(var(--f)*-0.12);grid-column:1;justify-self:start}
 .r1{grid-row:1}.r2{grid-row:2;justify-self:end!important}.r3{grid-row:3}
-#blurb{grid-area:2/1;width:max(32.15%,250px);max-width:34%;margin-top:calc(var(--f)*.133);line-height:1.21}
+#blurb{text-wrap:pretty;grid-area:2/1;width:max(32.15%,250px);max-width:34%;margin-top:calc(var(--f)*.133);line-height:1.21}
 #meta{grid-area:3/1;justify-self:end;width:40.9%}
 #meta>div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 0;line-height:1.21;position:relative}
 #meta>div+div::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:#28351766;transform-origin:0 0}
@@ -104,8 +105,8 @@ h1 .r{display:block;white-space:nowrap;font:400 var(--f)/1 var(--serif);margin-t
 #rail>*,#rail li{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform}
 #rail ul{font:400 clamp(46px,min(6.6vw,12vh),132px)/1 var(--serif);letter-spacing:-.02em}
 #rail button{display:block;pointer-events:auto;line-height:1.1}
-#veil{inset:0 0 auto;height:104px;background:linear-gradient(var(--cream) 72%,transparent);display:none}
 #cases{grid-area:1/1;padding:122vh var(--pad) 34vh;padding-block:122svh 34svh;display:grid;gap:24svh}
+.name,.mine{display:none}
 .case{display:grid;grid-template-columns:42.2vw 20.3vw;column-gap:1.64vw;width:max-content}
 .pic{justify-self:end;width:100%}
 .cap{color:color-mix(in srgb,var(--forest) calc(var(--soft)*100%),transparent);text-align:right;margin-bottom:1em}
@@ -131,7 +132,17 @@ h1 .r{display:block;white-space:nowrap;font:400 var(--f)/1 var(--serif);margin-t
   .case{grid-template-columns:52vw;row-gap:14px}.txt{padding-top:0}
 }
 @media(max-width:560px){
-  #veil{display:block}.case{grid-template-columns:calc(100vw - 2*var(--pad))}.cap{text-align:left}
+  /* one title at a time, above its image; it holds at the top and inverts against whatever passes under it */
+  #rail{display:none}
+  #cases{padding-block:16svh 20svh;gap:0}
+  .mine{display:block;margin-bottom:26px}
+  .case{display:flex;flex-wrap:wrap;width:auto;column-gap:0}
+  .case+.case{margin-top:calc(max(24svh,200px) - 13.4vw)}
+  .name{display:block;width:100%;position:sticky;top:72px;z-index:3;margin:0 0 20px;font:400 13.4vw/1 var(--serif);letter-spacing:-.02em;text-align:right;color:#d7bfad;mix-blend-mode:difference;pointer-events:none}   /* cream minus this colour is forest */
+  .pic{display:contents}
+  .shot{width:100%;order:1;will-change:transform}
+  .cap{order:2;width:40%;text-align:left;margin:16px 0 0;line-height:1.35}
+  .txt{order:3;width:60%;padding:14px 0 0}.copy{line-height:1.2}
 }
 footer{padding:clamp(64px,7.8vw,130px) var(--pad) max(100px,7.8vw);min-height:597px}
 footer h2{font:400 clamp(44px,6.25vw,132px)/1.125 var(--serif);margin-bottom:75px}
@@ -141,8 +152,13 @@ footer div p+*{display:inline-block;margin-top:16px}
 #email{display:inline-flex;align-items:center;gap:10px;letter-spacing:-.02em;padding:6px 0;margin-block:10px -6px!important}
 #email svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.8;transition:opacity .3s}
 #email:hover svg{opacity:1}
-#email .tick{display:none}#email.done .tick{display:block}#email.done .sheets{display:none}
-#copied{margin-left:12px;letter-spacing:-.02em;opacity:0;transition:opacity .3s}#copied.on{opacity:1}
+/* the two sheets shrink away while the tick draws itself, then "Copied" slides out from behind it; the same in reverse */
+#email .sheets,#email .tick{transform-origin:12px 12px;transition:transform .5s var(--ease),opacity .3s,stroke-dashoffset .5s var(--ease)}
+#email .tick{stroke-dasharray:22;stroke-dashoffset:22;opacity:0}
+#email.done .sheets{transform:scale(.55);opacity:0}
+#email.done .tick{stroke-dashoffset:0;opacity:1;transition-delay:.14s}
+#copied{display:inline-block;margin-left:10px;letter-spacing:-.02em;opacity:0;transform:translateX(-10px);clip-path:inset(-4px 100% -4px 0);transition:opacity .35s,transform .6s var(--ease),clip-path .6s var(--ease)}
+#copied.on{opacity:1;transform:none;clip-path:inset(-4px -4px -4px 0);transition-delay:.2s}
 
 /* About, placed from the Figma frame: title on the left margin, everything else in the right-hand column */
 .sub{--f:min(11.72vw,20.5svh);padding:0 var(--pad) clamp(110px,15.4vw,250px)}

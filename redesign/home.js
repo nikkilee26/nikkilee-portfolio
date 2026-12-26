@@ -1,9 +1,9 @@
-import { $, $$, calm, clamp, span, mix, inOut, out, split, lineBreaks, env, run } from './core.js?v=2026-12-26b';
-import { arrow, loops } from './covers.js?v=2026-12-26b';
+import { $, $$, calm, clamp, span, mix, inOut, out, split, lineBreaks, at, run } from './core.js?v=2026-12-26c';
+import { arrow, loops } from './covers.js?v=2026-12-26c';
 
 const rows = $$('#rail li').map(li => ({ li, letters: split($('button span', li)) }));
-const cases = $$('.case').map(el => ({ el, cap: $('.cap', el), shot: $('.shot', el), img: $('.crop>video', el), copy: $('.copy', el), text: $('.copy', el).textContent.trim() }));
-const work = $('#work'), rail = $('#rail'), label = $('#rail h2'), veil = $('#veil'), hero = $('#hero');
+const cases = $$('.case').map(el => ({ el, cap: $('.cap', el), shot: $('.shot', el), img: $('.crop>video', el), copy: $('.copy', el), text: $('.copy', el).textContent.trim(), name: $('.name', el), letters: split($('.name span', el)) }));
+const work = $('#work'), rail = $('#rail'), label = $('#rail h2'), hero = $('#hero');
 
 /* ---------- measure ---------- */
 let W, H, pad, top0, phone, size;
@@ -13,31 +13,34 @@ function setLines(c) {                       // break the copy into its real lin
   c.lines = lines.map(l => { const a = document.createElement('span'), b = document.createElement('span'); a.className = 'ln'; b.textContent = l; a.append(b); c.copy.append(a); return a; });
 }
 function measure() {
-  W = document.documentElement.clientWidth; H = rail.clientHeight; phone = W <= 560;
+  W = document.documentElement.clientWidth; phone = W <= 560; H = phone ? innerHeight : rail.clientHeight;
   pad = parseFloat(getComputedStyle(hero).paddingLeft);
   cases.forEach(setLines);
   top0 = work.offsetTop;
+  if (phone) {
+    size = cases[0].name.offsetHeight;
+    cases.forEach(c => { c.y = at(c.shot); c.h = c.shot.offsetHeight; c.texty = at(c.copy); c.img.style.transform = ''; });
+    return;
+  }
+  cases.forEach(c => { c.shot.style.transform = ''; });
   size = rows[0].li.offsetHeight;
   rows.forEach(r => { r.w = r.li.offsetWidth; });
   label.w = label.offsetWidth; label.h = label.offsetHeight;
   cases.forEach(c => { c.y = c.shot.getBoundingClientRect().top + scrollY; c.h = c.shot.offsetHeight; });
-  // phone: the titles end as one line along the top instead of a column on the right
-  const s = 24 / parseFloat(getComputedStyle($('#rail ul')).fontSize); let x = pad;
-  rows.forEach(r => { r.px = x + r.w * s / 2; x += r.w * s + 22; }); rows.s = s;
 }
 
 /* ---------- project section ---------- */
 let current = -1;
 function drawWork(y) {
-  const s = (y - top0) / H, pitch = size * .99, end = phone ? rows.s : W <= 820 ? .74 : .78;
+  const s = (y - top0) / H, pitch = size * .99, end = W <= 820 ? .74 : .78;
   const place = (el, w, r, t) => {           // r is the row; -1 is the small label
     const sc = r < 0 ? 1 : mix(1, end, t), row = r < 0 ? -.92 : r;
-    const y0 = H * .5 + (row - 1) * pitch, y1 = phone ? (r < 0 ? 28 : 62) + env.navRoom : H * .47 + (row - 1) * pitch * end;
-    const x1 = phone ? (r < 0 ? pad + w / 2 : rows[r].px) : W - pad - w * sc / 2;
+    const y0 = H * .5 + (row - 1) * pitch, y1 = H * .47 + (row - 1) * pitch * end;
+    const x1 = W - pad - w * sc / 2;
     el.style.transform = `translate(${mix(W / 2, x1, t).toFixed(2)}px,${mix(y0, y1, t).toFixed(2)}px) translate(-50%,-50%) scale(${sc.toFixed(4)})`;
   };
   const move = r => calm ? +(s > .25) : inOut(span(s, .05 + r * .075, .62 + r * .075));
-  place(label, label.w, -1, move(0)); veil.style.opacity = move(0); veil.style.transform = `translateY(${env.navRoom}px)`;
+  place(label, label.w, -1, move(0));
   label.style.opacity = calm ? 1 : span(s, -.62, -.5);
 
   // how lit each project is: rises as its image reaches the middle of the screen
@@ -79,6 +82,26 @@ rail.addEventListener('click', e => {
   scrollTo({ top: c.y - (H - c.h) * .42, behavior: calm ? 'auto' : 'smooth' });
 });
 
+/* ---------- project section on phones ---------- */
+// one title at a time. CSS keeps each title above its image and holds it at the top while the image passes under;
+// this brings the letters in and out, grows the image as it arrives, and lets the text follow line by line
+const PIN = 72;                              // where the titles hold, just under the menu button
+function drawPhone(y) {
+  if (calm) return;
+  cases.forEach((c, i) => {
+    const top = c.y - y, foot = top + c.h; if (top > H * 1.4 || foot < -H * .6) return;
+    c.shot.style.transform = `scale(${mix(.5, 1, out(span(top, H, H * .5))).toFixed(4)})`;
+    const name = top - size - 20;            // where the title would sit if it weren't held
+    const enter = i ? span(name, PIN + 150, PIN + 10) : span(name, H * .94, H * .7), leave = span(foot, PIN + size * 1.15, PIN + size * .15);
+    c.letters.forEach((el, k) => {
+      const f = k / c.letters.length * .45, d = 1 - out(span(enter, f, f + .55)), u = inOut(span(leave, f * .6, f * .6 + .7));
+      el.style.transform = d ? `translateY(${(d * 1.12).toFixed(3)}em) rotate(${(d * 7).toFixed(2)}deg)` : u ? `translateY(${(-u * 1.3).toFixed(3)}em)` : '';
+    });
+    const land = H * .94 - (c.texty - y); c.cap.style.opacity = span(land, 0, 70);
+    c.lines.forEach((l, k) => l.style.setProperty('--t', out(span(land, 10 + k * 26, 90 + k * 26)).toFixed(3)));
+  });
+}
+
 /* ---------- New York clock ---------- */
 const clock = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', second: '2-digit' });
 const tick = () => { $('#time').textContent = clock.format(new Date()); };
@@ -103,6 +126,6 @@ function enter() {
 let y = scrollY;
 run({ measure, enter, draw(dt) {
   y = calm || Math.abs(scrollY - y) < .1 ? scrollY : y + (scrollY - y) * (1 - Math.exp(-12 * dt));
-  if (y > top0 - H * 1.1) drawWork(y);
+  if (y > top0 - H * 1.1) (phone ? drawPhone : drawWork)(y);
   cases.forEach(c => c.step(dt));
 } });

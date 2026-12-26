@@ -73,14 +73,24 @@ email.addEventListener('click', async () => {
     if (!ok) { getSelection().selectAllChildren($('span', email)); return; }
   }
   email.classList.add('done'); copied.textContent = 'Copied'; copied.classList.add('on');
-  clearTimeout(copyTimer); copyTimer = setTimeout(() => { email.classList.remove('done'); copied.classList.remove('on'); copied.textContent = ''; }, 2200);
+  clearTimeout(copyTimer); copyTimer = setTimeout(() => {
+    email.classList.remove('done'); copied.classList.remove('on');
+    copyTimer = setTimeout(() => { copied.textContent = ''; }, 600);
+  }, 2200);
 });
 
 /* ---------- cursor highlight: one soft light per coloured ground ---------- */
 const glows = $$('.glow').map(el => ({ el, box: el.parentElement }));
 const m = { x: innerWidth * .56, y: innerHeight * .5, gx: innerWidth * .56, gy: innerHeight * .5 };
 addEventListener('pointermove', e => { if (e.pointerType !== 'touch') { m.x = e.clientX; m.y = e.clientY; } }, { passive: true });
+// no cursor on a touch screen, so there the light wanders slowly by itself, and a scroll carries it along for a moment
+const touch = matchMedia('(hover:none)').matches; let time = 0, pull = 0, lastY = scrollY;
+function wander(dt) {
+  time += dt; pull += (clamp((scrollY - lastY) * -2.2, -170, 170) - pull) * (1 - Math.exp(-3 * dt)); lastY = scrollY;
+  m.x = innerWidth * (.5 + .34 * Math.sin(time * .38 + .5)); m.y = innerHeight * (.46 + .24 * Math.sin(time * .29 + 1.2)) + pull;
+}
 function drawGlow(dt) {
+  if (touch && !calm) wander(dt);
   const k = calm ? 1 : 1 - Math.exp(-7 * dt);
   m.gx += (m.x - m.gx) * k; m.gy += (m.y - m.gy) * k;
   glows.forEach(g => {
