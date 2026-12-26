@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="NL">
-  <rect width="64" height="64" rx="18" fill="#f7f2df"/>
-  <circle cx="48" cy="14" r="20" fill="#b98aff" opacity="0.4"/>
-  <circle cx="14" cy="52" r="18" fill="#8458c6" opacity="0.2"/>
-  <text x="32" y="39" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="700" fill="#471e84">NL</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Nikki Lee">
+  <defs><radialGradient id="glow" cx=".74" cy=".72" r=".56"><stop offset="0" stop-color="#cf5580" stop-opacity=".9"/><stop offset=".45" stop-color="#dc7d95" stop-opacity=".5"/><stop offset="1" stop-color="#dc7d95" stop-opacity="0"/></radialGradient></defs>
+  <rect width="64" height="64" rx="15" fill="#fff4c4"/><rect width="64" height="64" rx="15" fill="url(#glow)"/>
+  <path d="M41.16 53Q40.24 53 39.6 51.62L23.99 17.74Q23.82 17.34 23.56 17.4Q23.3 17.45 23.3 17.91V47.53Q23.3 49.14 23.85 49.98Q24.4 50.81 25.84 51.04L26.58 51.16Q27.33 51.21 27.33 51.85Q27.33 52.48 26.47 52.48H18.23Q17.37 52.48 17.37 51.85Q17.37 51.21 18.12 51.16L18.86 51.04Q20.36 50.81 20.94 49.98Q21.51 49.14 21.51 47.53V14.8Q21.51 13.59 21.14 13.19Q20.77 12.79 19.44 12.56L18.12 12.33Q17.37 12.15 17.37 11.63Q17.37 11 18.23 11H24.4Q25.84 11 26.41 12.27L40.01 42.17Q40.18 42.51 40.44 42.46Q40.7 42.4 40.7 42.05V15.95Q40.7 14.11 40.07 13.39Q39.43 12.67 38.45 12.5L37.42 12.33Q36.67 12.15 36.67 11.63Q36.67 11 37.53 11H45.77Q46.63 11 46.63 11.63Q46.63 12.27 45.88 12.33L45.14 12.44Q43.64 12.67 43.06 13.39Q42.49 14.11 42.49 15.95V51.16Q42.49 52.19 42.11 52.6Q41.74 53 41.16 53Z" fill="#283517" stroke="#283517" stroke-width="1.7" stroke-linejoin="round"/>
 </svg>
