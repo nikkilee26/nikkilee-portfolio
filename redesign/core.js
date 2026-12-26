@@ -62,6 +62,20 @@ function drawFoot() {
   });
 }
 
+/* ---------- email: copy it, so nobody is sent to a mail app ---------- */
+const email = $('#email'), copied = $('#copied'); let copyTimer;
+email.addEventListener('click', async () => {
+  const text = email.dataset.copy;
+  try { await navigator.clipboard.writeText(text); }
+  catch {                                    // older browsers, and pages without clipboard access
+    const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select();
+    const ok = document.execCommand('copy'); t.remove(); email.focus({ preventScroll: true });
+    if (!ok) { getSelection().selectAllChildren($('span', email)); return; }
+  }
+  email.classList.add('done'); copied.textContent = 'Copied'; copied.classList.add('on');
+  clearTimeout(copyTimer); copyTimer = setTimeout(() => { email.classList.remove('done'); copied.classList.remove('on'); copied.textContent = ''; }, 2200);
+});
+
 /* ---------- cursor highlight: one soft light per coloured ground ---------- */
 const glows = $$('.glow').map(el => ({ el, box: el.parentElement }));
 const m = { x: innerWidth * .56, y: innerHeight * .5, gx: innerWidth * .56, gy: innerHeight * .5 };
