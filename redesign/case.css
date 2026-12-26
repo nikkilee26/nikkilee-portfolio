@@ -101,6 +101,7 @@ h3{margin:0}
 .plot dd{color:color-mix(in srgb,var(--forest) 72%,transparent)}.plot b{color:var(--forest)}
 
 /* research numbers and quotes */
+#case .stats>*{align-items:center}
 #case .stats dt{font-size:clamp(38px,4.4vw,76px)!important;line-height:1}
 .quotes{display:grid;gap:clamp(36px,4vw,64px);margin-top:clamp(60px,7vw,120px)}
 .quotes blockquote{margin:0;font:400 clamp(24px,2.35vw,40px)/1.2 var(--serif);letter-spacing:-.005em;text-wrap:pretty}
