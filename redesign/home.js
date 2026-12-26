@@ -1,5 +1,5 @@
-import { $, $$, calm, clamp, span, mix, inOut, out, split, lineBreaks, at, run } from './core.js?v=2026-12-26c';
-import { arrow, loops } from './covers.js?v=2026-12-26c';
+import { $, $$, calm, clamp, span, mix, inOut, out, split, lineBreaks, at, run } from './core.js?v=2026-12-26d';
+import { arrow, loops } from './covers.js?v=2026-12-26d';
 
 const rows = $$('#rail li').map(li => ({ li, letters: split($('button span', li)) }));
 const cases = $$('.case').map(el => ({ el, cap: $('.cap', el), shot: $('.shot', el), img: $('.crop>video', el), copy: $('.copy', el), text: $('.copy', el).textContent.trim(), name: $('.name', el), letters: split($('.name span', el)) }));
@@ -22,7 +22,7 @@ function measure() {
     cases.forEach(c => { c.y = at(c.shot); c.h = c.shot.offsetHeight; c.texty = at(c.copy); c.img.style.transform = ''; });
     return;
   }
-  cases.forEach(c => { c.shot.style.transform = ''; });
+  cases.forEach(c => { c.shot.style.transform = c.shot.style.opacity = ''; });
   size = rows[0].li.offsetHeight;
   rows.forEach(r => { r.w = r.li.offsetWidth; });
   label.w = label.offsetWidth; label.h = label.offsetHeight;
@@ -84,15 +84,16 @@ rail.addEventListener('click', e => {
 
 /* ---------- project section on phones ---------- */
 // one title at a time. CSS keeps each title above its image and holds it at the top while the image passes under;
-// this brings the letters in and out, grows the image as it arrives, and lets the text follow line by line
+// this plays the order: the title rises in first, then its image fades up and grows, then the text follows line by line
 const PIN = 72;                              // where the titles hold, just under the menu button
 function drawPhone(y) {
   if (calm) return;
-  cases.forEach((c, i) => {
+  cases.forEach(c => {
     const top = c.y - y, foot = top + c.h; if (top > H * 1.4 || foot < -H * .6) return;
-    c.shot.style.transform = `scale(${mix(.5, 1, out(span(top, H, H * .5))).toFixed(4)})`;
-    const name = top - size - 20;            // where the title would sit if it weren't held
-    const enter = i ? span(name, PIN + 150, PIN + 10) : span(name, H * .94, H * .7), leave = span(foot, PIN + size * 1.15, PIN + size * .15);
+    c.shot.style.opacity = span(top, H * .93, H * .8).toFixed(3);
+    c.shot.style.transform = `scale(${mix(.5, 1, out(span(top, H * .93, H * .46))).toFixed(4)})`;
+    const name = top - size - 24;            // where the title would sit if it weren't held
+    const enter = span(name, H, H * .84), leave = span(foot, PIN + size * 1.15, PIN + size * .15);
     c.letters.forEach((el, k) => {
       const f = k / c.letters.length * .45, d = 1 - out(span(enter, f, f + .55)), u = inOut(span(leave, f * .6, f * .6 + .7));
       el.style.transform = d ? `translateY(${(d * 1.12).toFixed(3)}em) rotate(${(d * 7).toFixed(2)}deg)` : u ? `translateY(${(-u * 1.3).toFixed(3)}em)` : '';

@@ -30,7 +30,6 @@ h1,h2,p,ul,dl,dd{margin:0;padding:0;font-weight:400}ul{list-style:none}
 /* cursor highlight, from the current site */
 .glow{position:absolute;left:0;top:0;width:min(46vw,680px);aspect-ratio:1;border-radius:50%;z-index:-1;pointer-events:none;will-change:transform;
   background:radial-gradient(closest-side,var(--glow),color-mix(in srgb,var(--glow) 62%,transparent) 32%,color-mix(in srgb,var(--glow) 22%,transparent) 64%,transparent)}
-@media(hover:none) and (max-width:560px){.glow{width:108vw}}
 html{scroll-behavior:smooth;overscroll-behavior-y:none}   /* no rubber-band at the top or bottom, which would show what is behind the page */
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .wait :is(#top,#page,#first,#track){visibility:hidden}
@@ -99,6 +98,18 @@ h1 .r{display:block;white-space:nowrap;font:400 var(--f)/1 var(--serif);margin-t
 @keyframes rise{from{transform:translateY(1.1em);opacity:0}}
 @keyframes draw{from{transform:scaleX(0)}}
 @keyframes fade{from{opacity:0}}
+/* touch screens: the light is fixed to the screen, so scrolling never drags it, and each coloured ground is a window onto it.
+   Sideways, up and down, and size run on unrelated clocks, so the path never seems to repeat */
+@media(hover:none){
+  .dot,.neg{display:none}                     /* the arrow stands in for a cursor, so there is none here */
+  .ground,#case .deck figure{clip-path:inset(0)}
+  .glow{--g:clamp(380px,104vw,860px);position:fixed;width:var(--g);left:calc(50vw - var(--g)/2);top:calc(46vh - var(--g)/2);top:calc(46svh - var(--g)/2);
+    animation:wander-x 31s ease-in-out infinite alternate,wander-y 23s ease-in-out infinite alternate,breathe 13s ease-in-out infinite alternate}
+  .intro .glow{animation:fade 1.8s .5s both,wander-x 31s ease-in-out infinite alternate,wander-y 23s ease-in-out infinite alternate,breathe 13s ease-in-out infinite alternate}
+}
+@keyframes wander-x{0%{translate:14vw}22%{translate:-34vw}47%{translate:8vw}68%{translate:38vw}100%{translate:-26vw}}
+@keyframes wander-y{0%{transform:translateY(-4vh)}30%{transform:translateY(24vh)}55%{transform:translateY(-6vh)}78%{transform:translateY(-27vh)}100%{transform:translateY(16vh)}}
+@keyframes breathe{from{scale:.86}to{scale:1.14}}
 .al{display:block;white-space:nowrap}
 #work{display:grid;grid-template-columns:minmax(0,1fr)}
 #rail{grid-area:1/1;position:sticky;top:0;height:100vh;height:100svh;z-index:2;pointer-events:none;align-self:start}
@@ -138,7 +149,7 @@ h1 .r{display:block;white-space:nowrap;font:400 var(--f)/1 var(--serif);margin-t
   .mine{display:block;margin-bottom:26px}
   .case{display:flex;flex-wrap:wrap;width:auto;column-gap:0}
   .case+.case{margin-top:calc(max(24svh,200px) - 13.4vw)}
-  .name{display:block;width:100%;position:sticky;top:72px;z-index:3;margin:0 0 20px;font:400 13.4vw/1 var(--serif);letter-spacing:-.02em;text-align:right;color:#d7bfad;mix-blend-mode:difference;pointer-events:none}   /* cream minus this colour is forest */
+  .name{display:block;width:100%;position:sticky;top:72px;z-index:3;margin:0 0 24px;font:400 13.4vw/1 var(--serif);letter-spacing:-.02em;text-align:right;color:#d7bfad;mix-blend-mode:difference;pointer-events:none}   /* cream minus this colour is forest */
   .pic{display:contents}
   .shot{width:100%;order:1;will-change:transform}
   .cap{order:2;width:40%;text-align:left;margin:16px 0 0;line-height:1.35}

@@ -1,4 +1,4 @@
-import { $, $$, calm, clamp, span, out, isPhone, at, run, enterPage } from './core.js?v=2026-12-26c';
+import { $, $$, calm, clamp, span, out, isPhone, at, run, enterPage } from './core.js?v=2026-12-26d';
 
 /* ---------- a wall you walk along: scrolling down moves it sideways ---------- */
 { // the intro loads in one word after another

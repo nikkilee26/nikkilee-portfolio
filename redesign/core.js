@@ -83,14 +83,10 @@ email.addEventListener('click', async () => {
 const glows = $$('.glow').map(el => ({ el, box: el.parentElement }));
 const m = { x: innerWidth * .56, y: innerHeight * .5, gx: innerWidth * .56, gy: innerHeight * .5 };
 addEventListener('pointermove', e => { if (e.pointerType !== 'touch') { m.x = e.clientX; m.y = e.clientY; } }, { passive: true });
-// no cursor on a touch screen, so there the light wanders slowly by itself, and a scroll carries it along for a moment
-const touch = matchMedia('(hover:none)').matches; let time = 0, pull = 0, lastY = scrollY;
-function wander(dt) {
-  time += dt; pull += (clamp((scrollY - lastY) * -2.2, -170, 170) - pull) * (1 - Math.exp(-3 * dt)); lastY = scrollY;
-  m.x = innerWidth * (.5 + .34 * Math.sin(time * .38 + .5)); m.y = innerHeight * (.46 + .24 * Math.sin(time * .29 + 1.2)) + pull;
-}
+// a touch screen has no cursor to follow: there the light wanders on its own, entirely in site.css
+const touch = matchMedia('(hover:none)').matches;
 function drawGlow(dt) {
-  if (touch && !calm) wander(dt);
+  if (touch) return;
   const k = calm ? 1 : 1 - Math.exp(-7 * dt);
   m.gx += (m.x - m.gx) * k; m.gy += (m.y - m.gy) * k;
   glows.forEach(g => {
