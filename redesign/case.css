@@ -115,7 +115,7 @@ h3{margin:0}
 .weigh ul{display:grid;gap:.45em;font-size:var(--body);line-height:1.35}
 /* rows of screens, and the mood board: each picture's width follows its shape, so a row shares one height */
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.2vw,22px)}
-#case .trio img{aspect-ratio:var(--ar,402/874);object-fit:cover;object-position:50% 0;border-radius:clamp(8px,1.1vw,20px)}
+#case .trio img{aspect-ratio:var(--ar,402/874);object-fit:cover;object-position:50% 0}
 .board{display:flex;gap:clamp(8px,1vw,18px)}.board+.board{margin-top:clamp(8px,1vw,18px)}
 .board img{flex:var(--w) 1 0}
 #case .board img{width:0;aspect-ratio:var(--w)}
