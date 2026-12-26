@@ -21,9 +21,15 @@ function drawFilm() {
 
 const links = $$('.rail a').map(a => ({ a, sec: $(a.hash) }));
 const insights = $$('.insight').map(el => para(el, 0));
+const decks = $$('.deck');
 let y = scrollY, H = innerHeight;
 function measure() {
   H = innerHeight;
+  // stacked cards share one height, so each covers the last completely
+  decks.forEach(d => {
+    const caps = $$('figcaption', d); d.style.removeProperty('--cap');
+    d.style.setProperty('--cap', Math.ceil(Math.max(...caps.map(c => c.offsetHeight))) + 'px');
+  });
   links.forEach(l => { l.y = at(l.sec); });
   insights.forEach(p => { p.start = at(p.el) - H * .86; p.end = at(p.el) + p.el.offsetHeight - H * .5; });
 }
