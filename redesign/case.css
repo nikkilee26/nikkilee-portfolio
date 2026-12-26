@@ -1,5 +1,5 @@
 /* Case studies: same type, nav and motion as site.css. Each project only swaps its colours. */
-.sorcea{--cream:#e3ecef;--forest:#0d3149;--wine:#0d3149;--pale:#a9c0ca;--sheet:#f1f4f4}      /* mist, deep water, unlit text */
+.sorcea{--cream:#e3ecef;--forest:#0d3149;--wine:#0d3149;--pale:#a9c0ca}      /* mist, deep water, unlit text */
 .sorcea .cream{--glow:#d0854f8c}                                             /* serum amber */
 .sorcea .wine{--glow:#3f93c480}
 body{background:var(--cream);--hair:color-mix(in srgb,var(--forest) 30%,transparent);--read:clamp(16px,1.4vw,22px);--col:43vw}
@@ -32,11 +32,11 @@ h3{margin:0}
 .stage img{position:absolute;width:52%;height:auto}
 .stage img:first-child{left:4.5%;top:12%}.stage img:last-child{right:3%;top:35%}
 
-/* One rule for running text: it always sits in the right-hand column, the same one About uses, at one size.
-   Small titles go to its left; section titles and pictures start further out. */
+/* Two rules for text. Paragraphs start on the same left edge as their heading and pictures.
+   A small title with a line of text is a row: title on the left, text on the right, always at the same split. */
 .rows{display:grid;gap:clamp(20px,2vw,34px)}
-.rows>*{display:grid;grid-template-columns:minmax(0,1fr) var(--col);align-items:baseline}
-.rows>*>:first-child{padding-right:20px}
+.rows>*,.deck figcaption{display:grid;grid-template-columns:2fr 3fr;column-gap:20px;align-items:baseline}
+.glance>*{grid-template-columns:minmax(0,1fr) var(--col);column-gap:0}
 .glance{font-size:var(--read);line-height:1.42;gap:clamp(28px,2.8vw,48px);padding-block:clamp(64px,7vw,120px) clamp(90px,12vw,200px)}
 
 /* the finished page, as a film with chapters */
@@ -60,13 +60,13 @@ h3{margin:0}
 .chapters section{scroll-margin-top:118px}
 .chapters section>.label{display:none}
 .chapters section>h2{margin-bottom:clamp(24px,2.6vw,44px)}
-.chapters section>p{width:var(--col);margin-left:auto}
+.chapters section>p{max-width:36em}
 .chapters section>p+p{margin-top:1em}
 .chapters section>p+.rows{margin-top:clamp(36px,3.6vw,60px)}
 .chapters figure{margin-top:clamp(36px,4vw,68px)!important}
-.chapters figcaption{width:var(--col);margin:16px 0 0 auto}
+.chapters figcaption{margin-top:16px}
 /* the insight fills in as you scroll, like the text on About */
-.chapters .insight{width:auto;margin-top:clamp(70px,8vw,136px)!important;font:400 clamp(32px,4.05vw,70px)/1.08 var(--serif);letter-spacing:-.01em}
+.chapters .insight{max-width:none;margin-top:clamp(70px,8vw,136px)!important;font:400 clamp(32px,4.05vw,70px)/1.08 var(--serif);letter-spacing:-.01em}
 .insight .t{white-space:nowrap;--a:0%;--b:0%;color:transparent;background:linear-gradient(90deg,var(--forest) var(--a),var(--pale) var(--b));-webkit-background-clip:text;background-clip:text;padding-bottom:.12em}
 #case .sub-h{margin-top:clamp(64px,7vw,120px);font-size:clamp(26px,2.75vw,48px)!important}
 .sub-h+p{margin-top:.8em}
@@ -75,13 +75,15 @@ h3{margin:0}
 #case .plot dt{font:inherit!important;letter-spacing:-.02em}
 .plot dd{color:color-mix(in srgb,var(--forest) 72%,transparent)}.plot b{color:var(--forest)}
 
-/* final design: cards that stack as you scroll, each leaving its title showing. The bottom margins make them all let go together */
-.deck{--tab:clamp(52px,4.4vw,72px);--top:100px;margin-top:clamp(30px,3.4vw,56px)}
-#case .deck figure{position:sticky;top:calc(var(--top) + var(--i)*var(--tab));margin:0 0 calc((2 - var(--i))*var(--tab))!important;background:var(--sheet);box-shadow:0 0 0 1px color-mix(in srgb,var(--forest) 16%,transparent),0 -18px 40px -22px color-mix(in srgb,var(--forest) 45%,transparent)}
-.deck h3{height:var(--tab);display:flex;align-items:center;padding:0 clamp(16px,1.7vw,30px)}
-#case .deck :is(img,video){aspect-ratio:1920/984;height:auto;max-height:calc(100svh - var(--top) - var(--tab)*3 - 110px);object-fit:contain;background:#f1f1f1}
+/* final design: cards that stack as you scroll. Each is a picture and its caption.
+   A line and a strip of page colour lead the next one in, so it reads as a separate card while it slides over */
+.deck{--top:100px;margin-top:clamp(30px,3.4vw,56px)}
+#case .deck figure{position:sticky;top:var(--top);margin:0!important;background:url(img/grain.png) 0 0/240px var(--cream)}
+#case .deck figure+figure{--lead:clamp(20px,2.2vw,34px);top:calc(var(--top) - var(--lead));padding-top:var(--lead);border-top:1px solid var(--forest)}
+#case .deck figure:last-child{border-bottom:1px solid var(--forest)}
+#case .deck :is(img,video){aspect-ratio:1920/984;height:auto;max-height:calc(100svh - var(--top) - 150px);object-fit:contain;background:#f1f1f1}
 #case .deck .low{object-position:50% 100%}      /* the arm runs off the bottom edge, so keep it there */
-.deck figcaption{margin-top:0;padding:14px clamp(16px,1.7vw,30px) 18px 0;min-height:calc(2.84em + 32px)}
+.deck figcaption{margin:0;padding:18px 0 clamp(30px,3.2vw,52px);min-height:calc(2.84em + 18px + clamp(30px,3.2vw,52px))}
 .deck+p{margin-top:clamp(56px,6vw,100px)!important}
 
 /* onward */
@@ -98,9 +100,9 @@ h3{margin:0}
   .top{grid-template-columns:1fr;gap:36px}.lead{order:-1}
   body{--col:60vw}.lead{width:var(--col);margin-left:auto}
   .story{display:block}.rail{display:none}
-  .chapters section>.label{display:block;width:auto;margin:0 0 14px;opacity:.7}
+  .chapters section>.label{display:block;margin:0 0 14px;opacity:.7}
 }
-@media(prefers-reduced-motion:reduce){#case .deck figure{position:static;margin-bottom:28px!important}}
+@media(prefers-reduced-motion:reduce){#case .deck figure{position:static}}
 @media(max-width:560px){
   #open{padding-top:calc(68px + 7svh)}
   .sub#case{--f:19.5vw}
@@ -109,7 +111,7 @@ h3{margin:0}
   .tour video{margin-inline:calc(var(--pad)*-1);width:100vw!important;max-width:none}
   .tour ol{grid-template-columns:1fr;gap:0;margin-top:20px!important}.tour button{padding:12px 0 14px}.tour button span{margin-top:3px}
   body{--col:auto}.pair{grid-template-columns:1fr}
-  .rows{gap:26px}.rows>*{grid-template-columns:1fr;gap:6px}
-  .plot{gap:0}.plot>*{grid-template-columns:2fr 3.2fr;gap:14px}
-  .deck{--top:12px;margin-inline:-8px}.deck figcaption{padding-left:16px}
+  .rows{gap:26px}.rows>*,.deck figcaption{grid-template-columns:1fr;row-gap:6px}
+  .plot{gap:0}.plot>*{grid-template-columns:2fr 3.2fr;column-gap:14px}
+  .deck{--top:68px}.deck figcaption{align-content:start;min-height:calc(5.4em + 48px)}
 }
