@@ -75,10 +75,21 @@ function drawGlow(dt) {
   });
 }
 
+/* ---------- Back and reload return you to where you were: the browser tries before the page has its full height ---------- */
+const spot = 'y:' + location.pathname, how = performance.getEntriesByType('navigation')[0]?.type;
+addEventListener('pagehide', () => { try { sessionStorage.setItem(spot, scrollY); } catch {} });
+function comeBack() {
+  let y = 0; try { y = +sessionStorage.getItem(spot); } catch {}
+  if (!y || location.hash || (how !== 'back_forward' && how !== 'reload')) return;
+  let moved = false; ['wheel', 'touchstart', 'keydown'].forEach(e => addEventListener(e, () => { moved = true; }, { once: true, passive: true }));
+  const go = () => { if (!moved) scrollTo({ top: y, behavior: 'instant' }); };
+  go(); if (document.readyState !== 'complete') addEventListener('load', () => requestAnimationFrame(go), { once: true });
+}
+
 /* ---------- run a page: measure it, play its entrance, then draw every frame ---------- */
 export async function run({ measure, draw, enter }) {
   await Promise.race([document.fonts?.ready, new Promise(r => setTimeout(r, 1500))]);
-  measure(); enter();
+  measure(); comeBack(); enter();
   addEventListener('resize', measure); addEventListener('load', measure);
   let last = 0;
   requestAnimationFrame(function loop(ms) {
