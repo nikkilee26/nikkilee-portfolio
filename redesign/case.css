@@ -9,7 +9,7 @@
 .beli{--cream:#e8efd9;--forest:#0d4048;--wine:#0d4048;--pale:#a9c2ae;--hover:#1a7387}   /* scallion, deep teal, unlit text */
 .beli .cream{--glow:#1ba3a673}                                               /* the app's teal */
 .beli .wine{--glow:#2bb3b06b}
-body{background:var(--cream);--hair:color-mix(in srgb,var(--forest) 30%,transparent);--read:clamp(16px,1.4vw,22px);--col:43vw}
+body{background:var(--cream);--hair:color-mix(in srgb,var(--forest) 30%,transparent);--read:clamp(16px,1.4vw,22px);--col:43vw;--small:clamp(22px,2.05vw,34px)}
 #top>div::after{background:var(--hair)}
 #mini{box-shadow:0 0 0 1px color-mix(in srgb,var(--cream) 20%,transparent)}
 .wait #open{visibility:hidden}
@@ -19,7 +19,7 @@ h3{margin:0}
 #case{padding-bottom:clamp(90px,11vw,180px);letter-spacing:-.02em}
 #case .label{letter-spacing:normal}
 #case h2{font:400 clamp(34px,4.4vw,76px)/1.04 var(--serif);letter-spacing:-.01em;text-wrap:balance}
-#case h3,.glance h2,#case dt:not(.label){font:400 clamp(22px,2.05vw,34px)/1.15 var(--serif)!important;letter-spacing:-.005em}
+#case h3,.glance h2,#case dt:not(.label){font:400 var(--small)/1.15 var(--serif)!important;letter-spacing:-.005em}
 #case ol{list-style:none;margin:0;padding:0}
 #case p,#case dd{text-wrap:pretty}
 #case b{font-weight:400}
@@ -60,7 +60,9 @@ h3{margin:0}
 /* Two rules for text. Paragraphs start on the same left edge as their heading and pictures.
    A small title with a line of text is a row: title on the left, text on the right, always at the same split. */
 .rows{display:grid;gap:clamp(20px,2vw,34px)}
-.rows>*,:is(.deck,.plain) figcaption{display:grid;grid-template-columns:2fr 3fr;column-gap:20px;align-items:baseline}
+.rows>*,:is(.deck,.plain) figcaption{display:grid;grid-template-columns:2fr 3fr;column-gap:20px;align-items:start}
+/* titles and text share a top edge: this lifts the text so its capitals start level with the title's */
+:is(.rows:not(.plot,.stats)>*,:is(.deck,.plain) figcaption)>:last-child{margin-top:calc(var(--small)*0.1950 - var(--read)*0.3462)}
 .glance>*{grid-template-columns:minmax(0,1fr) var(--col);column-gap:0}
 .glance{font-size:var(--read);line-height:1.42;gap:clamp(28px,2.8vw,48px);padding-block:clamp(64px,7vw,120px) clamp(90px,12vw,200px)}
 
@@ -160,6 +162,7 @@ h3{margin:0}
   .tour video{margin-inline:calc(var(--pad)*-1);width:100vw!important;max-width:none}
   .tour ol{grid-template-columns:1fr;gap:0;margin-top:20px!important}.tour button{padding:12px 0 14px}.tour button span{margin-top:3px}
   body{--col:auto}.pair{grid-template-columns:1fr}
+  :is(.rows:not(.plot,.stats)>*,:is(.deck,.plain) figcaption)>:last-child{margin-top:0}
   .rows{gap:26px}.rows>*,:is(.deck,.plain) figcaption{grid-template-columns:1fr;row-gap:6px}
   .plot{gap:0}.plot>*{grid-template-columns:2fr 3.2fr;column-gap:14px}
   .deck{--top:68px}.deck figcaption{align-content:start}
