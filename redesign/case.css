@@ -38,10 +38,12 @@ h3{margin:0}
 .stage{position:relative;margin-top:clamp(44px,5vw,90px);aspect-ratio:1120/560;overflow:clip;background:linear-gradient(#0d3149,#1d5c86 58%,#6fa9c4)}
 .stage img{position:absolute;width:52%;height:auto}
 .stage img:first-child{left:4.5%;top:12%}.stage img:last-child{right:3%;top:35%}
-/* apps: phones sit straight on the page, with nothing behind them */
-.phones{aspect-ratio:1120/600;background:none;overflow:visible}
-.phones img{width:23%}.phones img:first-child{left:24%;top:7%}.phones img:last-child{right:24%;top:0}
-.beli .phones img:first-child{transform:rotate(-7deg);top:4%}.beli .phones img:last-child{transform:rotate(8deg);top:4%}
+/* apps: the opening image has a coloured ground with two whole phones; every phone after it sits straight on the page */
+.phones{aspect-ratio:1120/640}
+.plana .phones{background:linear-gradient(#fff3f0,#ffb9b4 48%,#f8686a)}
+.beli .phones{background:linear-gradient(#1a8299,#13606f 52%,#0c3a45)}
+.phones img{width:22%}.phones img:first-child{left:25.5%;top:12.5%}.phones img:last-child{right:25.5%;top:6%}
+.beli .phones img:first-child{transform:rotate(-7deg);top:11.5%}.beli .phones img:last-child{transform:rotate(8deg);top:11.5%}
 
 /* pairs of phones. In the opening each has its words beside it, in the chapters they go underneath */
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,5.4vw,92px) clamp(20px,2.6vw,48px)}
@@ -148,9 +150,8 @@ h3{margin:0}
 @media(max-width:560px){
   #open{padding-top:calc(68px + 7svh)}
   .sub#case{--f:19.5vw}
-  .phones.stage{aspect-ratio:390/400}
-  .phones img{width:42%!important}.phones img:first-child{left:6%!important;top:10%!important}.phones img:last-child{right:6%!important;top:0!important}
-  .beli .phones img{top:6%!important}
+  .phones img{width:39%!important}.phones img:first-child{left:8%!important;top:12%!important}.phones img:last-child{right:8%!important;top:5%!important}
+  .beli .phones img{top:9.5%!important}
   .flows figure{display:block}.flows h3{margin-top:18px}.flows .pill{height:46px;padding:0 15px;font-size:14px;white-space:nowrap}
   #case .chapters .duo img{width:100%}.duo{column-gap:18px}
   #case .weigh>*{grid-template-columns:1fr;row-gap:12px}  .stage{margin-inline:calc(var(--pad)*-1);aspect-ratio:1/1}.stage img{width:78%}.stage img:first-child{left:-6%;top:9%}.stage img:last-child{right:-6%;top:46%}
