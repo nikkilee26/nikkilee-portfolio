@@ -1,171 +1,49 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>About — Nikki Lee</title>
-    <meta
-      name="description"
-      content="Learn about Nikki Lee, a UI/UX designer with a background in computer science and visual art."
-    />
-    <meta name="theme-color" content="#f7f2df" />
-    <meta property="og:title" content="About — Nikki Lee" />
-    <meta
-      property="og:description"
-      content="Learn about Nikki Lee, a UI/UX designer with a background in computer science and visual art."
-    />
-    <meta property="og:type" content="website" />
-    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../styles.css" />
-    <script defer src="../script.js"></script>
-  </head>
-  <body class="chic-body">
-    <a class="skip-link" href="#main">Skip to content</a>
-    <div class="grain" aria-hidden="true"></div>
-    <div class="cursor-glow" aria-hidden="true"></div>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Nikki Lee</title>
+<meta name="description" content="About Nikki Lee, a UX/UI designer based in New York City with a background in studio art and computer science.">
+<meta name="theme-color" content="#fff4c4">
+<meta property="og:title" content="About — Nikki Lee">
+<meta property="og:description" content="About Nikki Lee, a UX/UI designer based in New York City with a background in studio art and computer science.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../redesign/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../redesign/site.css">
+<script>
+// hold the first paint until the entrance is ready, but never for more than three seconds
+document.documentElement.classList.add('wait');
+setTimeout(() => document.documentElement.classList.remove('wait'), 3000);
+</script>
+<script type="module" src="../redesign/about.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
 
-    <header class="site-header chic-page" data-header>
-      <nav class="nav shell" aria-label="Main navigation">
-        <a class="brand" href="../" aria-label="Nikki Lee home">Nikki Lee</a>
+<nav id="top" class="clear" aria-label="Main"><div class="draw" style="--d:100">
+  <a class="rise" style="--d:0" href="../"><b>Nikki Lee</b></a>
+  <p><a class="line rise" style="--d:80" href="../">Home</a><a class="line rise" style="--d:140" href="../play/">Play</a><a class="line rise" style="--d:200" href="./" aria-current="page">About</a></p>
+</div></nav>
+<nav id="mini" aria-label="Menu"><div id="links"><div><a href="../">Home</a><a href="../play/">Play</a><a href="./" aria-current="page">About</a></div></div><button id="burger" aria-expanded="false" aria-controls="links" aria-label="Open menu"><i></i><i></i><i></i></button></nav>
 
-        <button
-          class="nav-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="site-menu"
-          data-nav-toggle
-        >
-          <span class="nav-toggle-line" aria-hidden="true"></span>
-          <span class="sr-only">Open menu</span>
-        </button>
+<main id="main"><div id="me" class="ground cream sub">
+  <i class="glow"></i>
+  <div id="first">
+  <h1 aria-label="About"><span aria-hidden="true">About</span></h1>
+  <div id="words" class="col"><p>Hey there! I’m Nikki, a UX/UI designer based in New York City with a background in studio art and computer science. Currently a UX/UI Design Intern at <a href="https://www.savoirfaire.nyc/">SavoirFaire©</a>, I've previously worked with civic tech and e-commerce startups, helping bring early-stage products to life.</p></div>
+  </div>
+  <div id="photo" class="col"><img src="../redesign/img/about.webp" alt="Nikki smiling in an ornate gilded hall" width="1180" height="1687"></div>
+  <p id="more" class="col">Outside of work, you’ll find me doing all things creative, from painting and drawing to hip hop dancing and crocheting. Check out my art gallery on my <a href="../play/">Play page</a> to see how it has influenced my design decisions :)</p>
+</div></main>
 
-        <div class="nav-pill" id="site-menu" data-nav-menu>
-          <a href="../">Home</a>
-          <a href="../play/">Play</a>
-          <a href="./" class="is-active">About</a>
-        </div>
-      </nav>
-    </header>
-
-    <main id="main">
-      <section
-        class="section about-section chic-page"
-        id="about"
-        aria-labelledby="about-title"
-      >
-        <div class="shell about-grid">
-          <div class="about-image" data-reveal data-delay="0">
-            <div class="about-photo-cluster">
-              <img
-                class="about-photo photo-1"
-                src="../assets/about/photo-beach.gif"
-                alt="Nikki at the beach"
-              />
-              <img
-                class="about-photo photo-2"
-                src="../assets/about/photo-baroque.webp"
-                alt="Nikki in Europe"
-              />
-            </div>
-          </div>
-          <div data-reveal data-delay="1">
-            <p class="micro-label" data-reveal>✶ About Me</p>
-            <h2 id="about-title" class="about-hello">
-              Hey there! I'm <span>Nikki.</span>
-            </h2>
-          </div>
-          <div class="about-copy">
-            <p data-reveal data-delay="2">
-              I'm a UI/UX Designer and recent Computer Science graduate from
-              Williams College with a background in studio art, visual
-              storytelling, and human-centered technology. I was drawn to UI/UX
-              design because it was the perfect combination of all of my
-              interdisciplinary skills.
-            </p>
-            <p data-reveal data-delay="3">
-              I'm currently a UX/UI Intern at
-              <a
-                class="about-inline-link"
-                href="https://www.savoirfaire.nyc/"
-                target="_blank"
-                rel="noreferrer"
-                >SavoirFaire©</a
-              >. In the past, I've worked at civic tech and e-commerce startups,
-              helping shape early-stage products from the ground up.
-            </p>
-            <p data-reveal data-delay="4">
-              Outside of work, I love dabbling in all things creative like
-              painting, drawing, hip hop dancing, crocheting, and pottery
-              making. Check out my art gallery on my
-              <a class="about-inline-link" href="../play/">Play page</a>
-              to see how it has influenced my design decisions!
-            </p>
-            <div
-              class="focus-cloud"
-              aria-label="Focus areas"
-              data-reveal
-              data-delay="6"
-            >
-              <span>Product Strategy</span>
-              <span>0→1 Startups</span>
-              <span>Founder Collaboration</span>
-              <span>Civic Tech</span>
-              <span>AI Products</span>
-              <span>B2B &amp; B2C</span>
-              <span>Social Impact</span>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer shell" id="footer">
-      <h2 class="footer-title">Thanks for stopping by!</h2>
-      <div class="footer-columns">
-        <div>
-          <p>Contact me · ✤</p>
-          <span class="contact-email">
-            <a href="mailto:nikki062604@gmail.com">nikki062604@gmail.com</a>
-            <button
-              type="button"
-              class="copy-email"
-              data-copy-email="nikki062604@gmail.com"
-              aria-label="Copy email address"
-              title="Copy email address"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                width="15"
-                height="15"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.6"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <rect x="9" y="9" width="11" height="11" rx="2.5" />
-                <path
-                  d="M6.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1.5"
-                />
-              </svg>
-            </button>
-          </span>
-        </div>
-        <div>
-          <p>Let's connect · ✧</p>
-          <a
-            href="https://www.linkedin.com/in/nikkilee26/"
-            target="_blank"
-            rel="noreferrer"
-            >LinkedIn</a
-          >
-        </div>
-        <div>
-          <p>All rights reserved to Nikki Lee © <span data-year></span></p>
-          <strong>Made with ♥</strong>
-        </div>
-      </div>
-    </footer>
-  </body>
+<footer class="ground wine">
+  <i class="glow"></i>
+  <h2 aria-label="Thanks for stopping by!"><span aria-hidden="true">Thanks for stopping by!</span></h2>
+  <div><p class="label">CONTACT ME</p><a class="line" href="mailto:nikki062604@gmail.com">Nikki062604@gmail.com</a></div>
+  <div><p class="label">LET’S CONNECT</p><a class="line" href="https://www.linkedin.com/in/nikkilee26/">LinkedIn</a></div>
+  <div><p class="label">ALL RIGHTS RESERVED TO NIKKI LEE © 2026</p><p>Made with ♥</p></div>
+</footer>
+</body>
 </html>

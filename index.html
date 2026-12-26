@@ -1,357 +1,76 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Nikki Lee — UI/UX Designer</title>
-    <meta
-      name="description"
-      content="Nikki Lee is a UI/UX designer with a background in computer science and visual art, creating thoughtful digital products that solve real problems and connect with people."
-    />
-    <meta name="theme-color" content="#f7f2df" />
-    <meta property="og:title" content="Nikki Lee — UI/UX Designer" />
-    <meta
-      property="og:description"
-      content="UI/UX designer creating thoughtful digital products that solve real problems and connect with people."
-    />
-    <meta property="og:type" content="website" />
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css" />
-    <script defer src="script.js"></script>
-  </head>
-  <body class="chic-body">
-    <a class="skip-link" href="#main">Skip to content</a>
-    <div class="grain" aria-hidden="true"></div>
-    <div class="cursor-glow" aria-hidden="true"></div>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nikki Lee — UI/UX Designer</title>
+<meta name="description" content="Nikki Lee is a UI/UX designer in New York City exploring how visual language, thoughtful functionality, and motion can come together to create experiences worth spending time with.">
+<meta name="theme-color" content="#fff4c4">
+<meta property="og:title" content="Nikki Lee — UI/UX Designer">
+<meta property="og:description" content="Nikki Lee is a UI/UX designer in New York City exploring how visual language, thoughtful functionality, and motion can come together to create experiences worth spending time with.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="redesign/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="redesign/site.css">
+<script>
+// hold the first paint until the entrance is ready, but never for more than three seconds
+document.documentElement.classList.add('wait');
+setTimeout(() => document.documentElement.classList.remove('wait'), 3000);
+</script>
+<script type="module" src="redesign/home.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
 
-    <header class="site-header chic-page" data-header>
-      <nav class="nav shell" aria-label="Main navigation">
-        <a class="brand" href="/" aria-label="Nikki Lee home">Nikki Lee</a>
+<nav id="top" class="clear" aria-label="Main"><div class="draw" style="--d:100">
+  <a class="rise" style="--d:0" href="./"><b>Nikki Lee</b></a>
+  <p><a class="line rise" style="--d:80" href="./" aria-current="page">Home</a><a class="line rise" style="--d:140" href="play/">Play</a><a class="line rise" style="--d:200" href="about/">About</a></p>
+</div></nav>
+<nav id="mini" aria-label="Menu"><div id="links"><div><a href="./" aria-current="page">Home</a><a href="play/">Play</a><a href="about/">About</a></div></div><button id="burger" aria-expanded="false" aria-controls="links" aria-label="Open menu"><i></i><i></i><i></i></button></nav>
 
-        <button
-          class="nav-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="site-menu"
-          data-nav-toggle
-        >
-          <span class="nav-toggle-line" aria-hidden="true"></span>
-          <span class="sr-only">Open menu</span>
-        </button>
+<main id="main">
+<section id="hero" class="ground cream">
+  <i class="glow"></i>
+  <div id="page">
+    <h1 aria-label="Exploring what design can feel like."><span class="r r1" aria-hidden="true">Exploring what</span><span class="r r2" aria-hidden="true">design can</span><span class="r r3" aria-hidden="true"><em>feel</em> <span>like.</span></span></h1>
+    <p id="blurb">I’m a UI/UX designer exploring how visual language, thoughtful functionality, and motion can come together to create experiences worth spending time with.</p>
+    <dl id="meta">
+      <div><dt>CURRENTLY AT</dt><dd><a class="line" href="https://www.savoirfaire.nyc/">SavoirFaire©</a></dd></div>
+      <div><dt>LOCATION</dt><dd>New York City</dd></div>
+      <div><dt>LOCAL TIME</dt><dd id="time">&nbsp;</dd></div>
+    </dl>
+  </div>
+</section>
 
-        <div class="nav-pill" id="site-menu" data-nav-menu>
-          <a href="/" class="is-active">Home</a>
-          <a href="play/">Play</a>
-          <a href="about/">About</a>
-        </div>
-      </nav>
-    </header>
+<section id="work" class="ground cream" aria-label="My work">
+  <i class="glow"></i>
+  <div id="rail"><div id="veil"></div><h2 class="label">MY WORK</h2><ul><li><button data-i="0" aria-label="Sorcea Labs"><span aria-hidden="true">Sorcea Labs</span></button></li><li><button data-i="1" aria-label="Plana"><span aria-hidden="true">Plana</span></button></li><li><button data-i="2" aria-label="Beli"><span aria-hidden="true">Beli</span></button></li></ul></div>
+  <div id="cases">
+    <article class="case">
+      <div class="pic"><p class="cap label">MARKET ANALYTICS PLATFORM</p>
+        <a class="shot" href="sorcea-labs/" aria-label="Sorcea Labs case study"><span class="crop"><img src="redesign/img/sorcea.webp" alt="Sorcea Labs redesign on a MacBook" width="1035" height="580"><span class="neg"><svg viewBox="0 0 52 52" aria-hidden="true"><mask id="cut0"><path fill="#fff" d="M0 0h52v52H0z"/><path d="M18 18H34V34M18 34 34 18" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></mask><circle cx="26" cy="26" r="26" fill="#fff" mask="url(#cut0)"/></svg></span></span><span class="dot"><img src="redesign/img/arrow.svg" alt=""></span></a></div>
+      <div class="txt"><p class="copy">I interned at Sorcea Labs in 2025, then came back on my own to redesign its B2B site to focus on how motion and scrolling can tell the product's story.</p></div>
+    </article>
+    <article class="case">
+      <div class="pic"><p class="cap label">EVENT PLANNING APP</p>
+        <a class="shot" href="plana/" aria-label="Plana case study"><span class="crop"><img src="redesign/img/plana.webp" alt="Plana event planning app mockups" width="1600" height="896"><span class="neg"><svg viewBox="0 0 52 52" aria-hidden="true"><mask id="cut1"><path fill="#fff" d="M0 0h52v52H0z"/><path d="M18 18H34V34M18 34 34 18" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></mask><circle cx="26" cy="26" r="26" fill="#fff" mask="url(#cut1)"/></svg></span></span><span class="dot"><img src="redesign/img/arrow.svg" alt=""></span></a></div>
+      <div class="txt"><p class="copy">Group plans get stuck in scattered group chats. I designed a prototype that streamlines logistics and makes invites easy, from casual hangouts to full-scale events.</p></div>
+    </article>
+    <article class="case">
+      <div class="pic"><p class="cap label">FOOD RATING APP</p>
+        <a class="shot" href="beli/" aria-label="Beli case study"><span class="crop"><img src="redesign/img/beli.webp" alt="Beli food rating app mockups" width="1600" height="896"><span class="neg"><svg viewBox="0 0 52 52" aria-hidden="true"><mask id="cut2"><path fill="#fff" d="M0 0h52v52H0z"/><path d="M18 18H34V34M18 34 34 18" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></mask><circle cx="26" cy="26" r="26" fill="#fff" mask="url(#cut2)"/></svg></span></span><span class="dot"><img src="redesign/img/arrow.svg" alt=""></span></a></div>
+      <div class="txt"><p class="copy">A food rating app with a friction gap in meal logging. I mapped the pain point through user research and designed Menu Search and Smart Autofill to reduce drop-off.</p></div>
+    </article>
+  </div>
+</section>
+</main>
 
-    <main id="main">
-      <section
-        class="hero-home hero-home--centered"
-        id="home"
-        aria-labelledby="hero-title"
-      >
-        <div class="shell hero-copy">
-          <div class="hero-location hero-seq-1" aria-label="Based in New York City, local time">
-            <span class="hero-live-dot" aria-hidden="true"></span>
-            <span class="hero-location-label">New York City</span>
-            <span data-local-time>--:--:--</span>
-          </div>
-          <h1 id="hero-title" class="hero-seq-2">
-            I'm Nikki, a
-            <span class="hero-role" aria-live="polite">UI/UX Designer</span
-            ><span class="hero-role-cursor" aria-hidden="true">|</span>
-          </h1>
-          <p class="hero-intro hero-seq-3">
-            With a background in computer science and studio art, I design
-            research-informed products for startups, civic tech, and consumer
-            platforms, turning complex ideas into experiences that feel human,
-            useful, and trustworthy.
-          </p>
-          <div class="hero-actions hero-seq-4" aria-label="Primary actions">
-            <a class="button button-primary" href="#work">Explore My Work ↓</a>
-            <a class="button button-quiet" href="about/">About Me →</a>
-          </div>
-        </div>
-      </section>
-
-      <div class="section-divider" aria-hidden="true"></div>
-
-      <section
-        class="section work-section chic-page"
-        id="work"
-        aria-labelledby="work-title"
-      >
-        <div class="shell">
-          <h2 id="work-title" class="section-title-serif" data-reveal>
-            Featured Work
-          </h2>
-
-          <div class="work-list" aria-labelledby="work-title">
-            <div class="work-card interactive-card" data-reveal>
-              <a class="work-image" href="sorcea-labs/" aria-label="View Sorcea Labs case study">
-                <video
-                  src="assets/portfolio/thumb-sorcea.mp4"
-                  poster="assets/portfolio/thumb-sorcea-poster.jpg"
-                  data-hover-play
-                  muted
-                  loop
-                  playsinline
-                  preload="metadata"
-                  aria-label="Sorcea Labs redesign on a MacBook over a blue gradient"
-                ></video>
-              </a>
-              <div class="work-copy">
-                <p class="project-index">01 · Redesign after internship</p>
-                <h2>Sorcea Labs</h2>
-                <p class="project-subtitle">
-                  Skincare Market Analytics Platform
-                </p>
-                <div class="tag-row sorcea-card-tags" aria-label="Project tags">
-                  <span>Redesign</span>
-                  <span>B2B</span>
-                  <span>E-commerce</span>
-                </div>
-                <p>
-                  I interned at Sorcea Labs in 2025, then came back on my own to
-                  redesign its B2B site. This time I focused on how motion and
-                  scrolling can tell the product's story.
-                </p>
-                <a class="button button-quiet work-view-btn" href="sorcea-labs/">View Case Study →</a>
-              </div>
-            </div>
-
-            <div class="work-card interactive-card" data-reveal>
-              <a class="work-image" href="plana/" aria-label="View Plana case study">
-                <img
-                  src="assets/portfolio/thumb-plana.png"
-                  alt="Plana event planning app mockups"
-                  loading="lazy"
-                />
-              </a>
-              <div class="work-copy">
-                <p class="project-index">02 · Personal Project</p>
-                <h2>Plana</h2>
-                <p class="project-subtitle">Event Planning App</p>
-                <div class="tag-row plana-card-tags" aria-label="Project tags">
-                  <span>Consumer App</span>
-                  <span>0→1 Product Design</span>
-                  <span>UX Research</span>
-                </div>
-                <p>
-                  Group plans get stuck in scattered group chats. I designed a
-                  prototype that streamlines logistics and makes invites easy,
-                  from casual hangouts to full-scale events.
-                </p>
-                <a class="button button-quiet work-view-btn" href="plana/">View Case Study →</a>
-              </div>
-            </div>
-
-            <div class="work-card interactive-card" data-reveal>
-              <a class="work-image" href="beli/" aria-label="View Beli case study">
-                <img
-                  src="assets/portfolio/thumb-beli.png"
-                  alt="Beli food rating app mockups"
-                  loading="lazy"
-                />
-              </a>
-              <div class="work-copy">
-                <p class="project-index">03 · Personal Project</p>
-                <h2>Beli</h2>
-                <p class="project-subtitle">Food Rating App</p>
-                <div class="tag-row beli-card-tags" aria-label="Project tags">
-                  <span>Consumer App</span>
-                  <span>Feature Design</span>
-                  <span>UX Research</span>
-                </div>
-                <p>
-                  A food rating app with a friction gap in meal logging. I
-                  mapped the pain point through user research and designed Menu
-                  Search and Smart Autofill to reduce drop-off.
-                </p>
-                <a class="button button-quiet work-view-btn" href="beli/">View Case Study →</a>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      <div class="section-divider" aria-hidden="true"></div>
-
-      <!-- ═══ ART STRIP START — delete from here to ART STRIP END to undo ═══ -->
-      <section class="art-strip-section chic-page" aria-label="Art preview">
-        <div class="shell">
-          <h2 class="section-title-serif" data-reveal>
-            Art &amp; Illustrations
-          </h2>
-          <div class="art-carousel" data-art-carousel>
-            <button
-              class="art-carousel-arrow art-carousel-prev"
-              type="button"
-              data-art-prev
-              aria-label="Previous artwork"
-            >
-              ‹
-            </button>
-
-            <div class="art-carousel-track" data-art-track>
-              <button
-                class="art-carousel-slide"
-                data-title="Self Portrait 1"
-                data-insight="Six hours of stippling, dot by dot. It showed me that small details build the big picture, a principle I carry into every design decision."
-                aria-label="View Self Portrait 1"
-              >
-                <img
-                  src="assets/art/Self_Portrait_1.jpg"
-                  alt="Self Portrait 1"
-                  decoding="async"
-                />
-              </button>
-              <button
-                class="art-carousel-slide"
-                data-title="Villefranche-sur-Mer"
-                data-insight="My final painting class project, where I forced myself to experiment with thick impasto layers, going completely against my typical style. It became my favorite piece, and proof that leaving your comfort zone is where the best work happens."
-                aria-label="View Villefranche-sur-Mer"
-              >
-                <img
-                  src="assets/art/Villefranche-sur-mer.jpeg"
-                  alt="Villefranche-sur-Mer"
-                  decoding="async"
-                />
-              </button>
-              <button
-                class="art-carousel-slide"
-                data-title="Kenting, Taiwan"
-                data-insight="I added layer after layer, uncertain if the next one would ruin the whole piece. I learned that good work takes time, and iteration is never wasted."
-                aria-label="View Kenting Taiwan"
-              >
-                <img
-                  src="assets/art/Kenting.jpeg"
-                  alt="Kenting, Taiwan"
-                  decoding="async"
-                />
-              </button>
-              <button
-                class="art-carousel-slide"
-                data-title="Contagious"
-                data-insight="My very first oil painting! It taught me to embrace unfamiliar tools and find confidence in the beginner's mindset."
-                aria-label="View Contagious"
-              >
-                <img
-                  src="assets/art/Contagious.jpeg"
-                  alt="Contagious"
-                  decoding="async"
-                />
-              </button>
-              <button
-                class="art-carousel-slide"
-                data-title="Self Portrait 2"
-                data-insight="I attempted this portrait in high school and completely failed. Coming back to it after years taught me that the most rewarding work is often the work you don't give up on."
-                aria-label="View Self Portrait 2"
-              >
-                <img
-                  src="assets/art/Self_Portrait_2.jpeg"
-                  alt="Self Portrait 2"
-                  decoding="async"
-                />
-              </button>
-              <button
-                class="art-carousel-slide"
-                data-title="Mama and Me"
-                data-insight="I'm very particular about choosing subjects I care about for my art pieces, and the same holds for design. I do my best work when I believe in what I'm building."
-                aria-label="View Mama and Me"
-              >
-                <img
-                  src="assets/art/Mama_and_Me.jpeg"
-                  alt="Mama and Me"
-                  decoding="async"
-                />
-              </button>
-              <button
-                class="art-carousel-slide"
-                data-title="Jiu Fen"
-                data-insight="I've always been drawn to architecture from other places. Exploring the unfamiliar and weaving it back into my own work is something I bring to design too."
-                aria-label="View Jiu Fen"
-              >
-                <img
-                  src="assets/art/Jiu_Fen.jpg"
-                  alt="Jiu Fen"
-                  decoding="async"
-                />
-              </button>
-              <button
-                class="art-carousel-slide"
-                data-title="Serah"
-                data-insight="I tried pop art for the first time and hand-painted every single Ben Day dot with no template. It became one of my most loved pieces, and is a reminder that the things you least expect to love are worth trying."
-                aria-label="View Serah"
-              >
-                <img src="assets/art/Serah.jpeg" alt="Serah" decoding="async" />
-              </button>
-              <button
-                class="art-carousel-slide"
-                data-title="Snowy"
-                data-insight="This painting works in reverse: instead of building up darks, every stroke is light on black. This taught me that there's never just one way to approach a problem. Changing your process can change everything."
-                aria-label="View Snowy"
-              >
-                <img src="assets/art/snowy.jpeg" alt="Snowy" decoding="async" />
-              </button>
-            </div>
-
-            <button
-              class="art-carousel-arrow art-carousel-next"
-              type="button"
-              data-art-next
-              aria-label="Next artwork"
-            >
-              ›
-            </button>
-          </div>
-          <a href="play/" class="art-strip-link"
-            >How Art Shaped My Design Process →</a
-          >
-        </div>
-      </section>
-      <!-- ═══ ART STRIP END ═══ -->
-    </main>
-
-    <footer class="footer shell" id="footer">
-      <h2 class="footer-title">Thanks for stopping by!</h2>
-      <div class="footer-columns">
-        <div>
-          <p>Contact me · ✤</p>
-          <span class="contact-email">
-            <a href="mailto:nikki062604@gmail.com">nikki062604@gmail.com</a>
-            <button
-              type="button"
-              class="copy-email"
-              data-copy-email="nikki062604@gmail.com"
-              aria-label="Copy email address"
-              title="Copy email address"
-            >
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="9" y="9" width="11" height="11" rx="2.5" />
-                <path d="M6.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1.5" />
-              </svg>
-            </button>
-          </span>
-        </div>
-        <div>
-          <p>Let's connect · ✧</p>
-          <a
-            href="https://www.linkedin.com/in/nikkilee26/"
-            target="_blank"
-            rel="noreferrer"
-            >LinkedIn</a
-          >
-        </div>
-        <div>
-          <p>All rights reserved to Nikki Lee © <span data-year></span></p>
-          <strong>Made with ♥</strong>
-        </div>
-      </div>
-    </footer>
-  </body>
+<footer class="ground wine">
+  <i class="glow"></i>
+  <h2 aria-label="Thanks for stopping by!"><span aria-hidden="true">Thanks for stopping by!</span></h2>
+  <div><p class="label">CONTACT ME</p><a class="line" href="mailto:nikki062604@gmail.com">Nikki062604@gmail.com</a></div>
+  <div><p class="label">LET’S CONNECT</p><a class="line" href="https://www.linkedin.com/in/nikkilee26/">LinkedIn</a></div>
+  <div><p class="label">ALL RIGHTS RESERVED TO NIKKI LEE © 2026</p><p>Made with ♥</p></div>
+</footer>
+</body>
 </html>

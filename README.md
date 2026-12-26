@@ -4,13 +4,14 @@ Static HTML/CSS/JavaScript portfolio site for GitHub Pages.
 
 ## What is included
 
-- `index.html` — homepage with featured work, about, and contact sections
+- `index.html`, `play/index.html`, `about/index.html` — Home, Play and About (2026 redesign)
+- `redesign/` — styles, scripts, fonts and images for those three pages
 - `sorcea-labs/index.html` — Sorcea Labs case study
 - `project-dialogue/index.html` — Project Dialogue case study
 - `transit-pal/index.html` — Transit Pal case study
 - `beli/index.html` — Beli case study
-- `styles.css` — all desktop/mobile styling
-- `script.js` — navigation, reveal animations, interactive cards, copy-email interaction, and current-year footer
+- `styles.css` — styling for the case study pages
+- `script.js` — case study pages: navigation, reveal animations, interactive cards, copy-email interaction, and current-year footer
 - `assets/` — images, GIFs, SVGs, and thumbnails used across the site
 - `.nojekyll` — keeps GitHub Pages from processing the site with Jekyll
 
