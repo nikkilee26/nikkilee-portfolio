@@ -4,7 +4,8 @@
 @font-face{font-family:Inter;font-weight:300;src:url(fonts/inter-latin-300-normal.woff2);font-display:swap}
 @font-face{font-family:Inter;font-weight:400;src:url(fonts/inter-latin-400-normal.woff2);font-display:swap}
 /* Three colours only. Each ground sets its own ink, accent and cursor highlight. */
-:root{color-scheme:light;--cream:#fff4c4;--forest:#283517;--wine:#3f0f25;
+/* quieter text still has to be readable: --soft clears 4.5:1 for small text, --idle clears 3:1 for large titles, on every page colour */
+:root{color-scheme:light;--soft:.76;--idle:.62;--cream:#fff4c4;--forest:#283517;--wine:#3f0f25;
   --serif:'Instrument Serif',Georgia,serif;--pad:max(20px,6.25vw);--body:clamp(14px,1.25vw,20px);--label:clamp(11px,.94vw,15px);--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--cream);color:var(--forest);font:400 var(--body)/1.3 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -104,7 +105,7 @@ h1 .r{display:block;white-space:nowrap;font:400 var(--f)/1 var(--serif);margin-t
 #cases{grid-area:1/1;padding:122vh var(--pad) 34vh;padding-block:122svh 34svh;display:grid;gap:24svh}
 .case{display:grid;grid-template-columns:42.2vw 20.3vw;column-gap:1.64vw;width:max-content}
 .pic{justify-self:end;width:100%}
-.cap{color:#28351766;text-align:right;margin-bottom:1em}
+.cap{color:color-mix(in srgb,var(--forest) calc(var(--soft)*100%),transparent);text-align:right;margin-bottom:1em}
 .shot{display:block;position:relative;aspect-ratio:454/254;z-index:1;isolation:isolate}
 .crop{display:block;height:100%;overflow:clip}
 /* the hover area reaches a little past the image, and the arrow circle stands in for the cursor */
@@ -165,7 +166,7 @@ footer div p+*{display:inline-block;margin-top:16px}
 .piece:last-child{margin-right:0}
 .piece img{display:block;width:100%;height:100%;box-shadow:0 1px 2px #28351733,0 calc(var(--tall)*.034) calc(var(--tall)*.065) calc(var(--tall)*-.03) #28351766}
 .piece figcaption{position:absolute;top:100%;left:0;margin-top:var(--cap);font-size:var(--body);line-height:1.25;letter-spacing:-.02em;white-space:nowrap}
-.piece figcaption span{display:block;opacity:.6}
+.piece figcaption span{display:block;opacity:var(--soft)}
 .wd{display:inline-block}
 .sub.enter .wd{animation:word .75s var(--ease) both;animation-delay:calc(var(--d)*1ms)}
 @keyframes word{from{opacity:0;transform:translateY(.45em)}}

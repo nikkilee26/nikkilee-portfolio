@@ -50,7 +50,7 @@ function drawWork(y) {
       const enter = calm ? 1 : span(s, a, a + .2);                                   // 1. rise in, letter by letter
       const dim = calm ? +(s > .25) : span(s, .04 + r * .06 + f * .16, .1 + r * .06 + f * .16);  // 2. fade back, left to right
       const on = span(lit[r], f * .75, f * .75 + .25) - (r < 2 ? span(lit[r + 1], f * .75, f * .75 + .25) : 0);  // 3. light up
-      el.style.opacity = (enter * mix(mix(1, .32, dim), 1, on)).toFixed(3);
+      el.style.opacity = (enter * mix(mix(1, .62, dim), 1, on)).toFixed(3);
       const d = 1 - out(enter);
       el.style.transform = d ? `translateY(${(d * size * .62).toFixed(1)}px) rotate(${(d * 7).toFixed(2)}deg)` : '';
     });
