@@ -5,7 +5,7 @@ import { $$, calm } from './core.js?v=2026-12-26g';
 const KINDS = {
   head: '.chapters h2, .bar h2, .next > h2, .chapters .sub-h',
   pic: '#photo, .pic, .tour video, .flows video, .trio img, .board img, .plain img, .chapters figure > img, .chapters figure > video, .next .shot',
-  up: '.mine, .rail li, .rail .totop, .glance > *, .bar > .pill, .next > .totop, .tour li, .flows figure > div, .chapters section > .label, .chapters section > p:not(.insight), .chapters .rows > *, .quotes blockquote, figcaption:not(.piece figcaption), .next .cap, .next .pair h3, footer > div',
+  up: '.mine, .rail li, .glance > *, .bar > .pill, .next > .totop, .tour li, .flows figure > div, .chapters section > .label, .chapters section > p:not(.insight), .chapters .rows > *, .quotes blockquote, figcaption:not(.piece figcaption), .next .cap, .next .pair h3, footer > div',
 };
 export function appear() {
   if (calm || !('IntersectionObserver' in window)) return;

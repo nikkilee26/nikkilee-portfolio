@@ -83,7 +83,6 @@ h3{margin:0}
 .rail ol{font:400 clamp(24px,2.35vw,40px)/1.22 var(--serif)}
 .rail a{opacity:var(--idle);transition:opacity .4s}
 .rail a:hover{opacity:.85}.rail a[aria-current]{opacity:1}
-.rail .totop{margin-top:clamp(22px,2vw,34px)}
 .rail .hold{position:sticky;top:128px}
 .totop{display:inline-flex;align-items:center;gap:8px;font-size:var(--body);line-height:1.3;letter-spacing:-.02em;padding:6px 0}
 .totop span{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s var(--ease);padding-bottom:2px}.totop:hover span{background-size:100% 1px}
@@ -140,8 +139,8 @@ h3{margin:0}
 .deck+p{margin-top:clamp(56px,6vw,100px)!important}
 
 /* onward */
-.next{padding-top:clamp(120px,15vw,260px)}
-.next>.totop{display:none}   /* on wide screens the one under the chapter list comes to rest here, above More work */
+.next{padding-top:clamp(56px,6.5vw,110px)}
+.next>.totop{margin-bottom:clamp(56px,7vw,120px)}   /* after everything in the story, on its own line above More work */
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.6vw,48px);margin-top:clamp(20px,2.4vw,40px)}
 .next .shot{aspect-ratio:1600/896}
 .next h3{margin-top:14px}
@@ -153,7 +152,6 @@ h3{margin:0}
   .top{grid-template-columns:1fr;gap:36px}.lead{order:-1}
   body{--col:60vw}.lead{width:var(--col);margin-left:auto}
   .story{display:block}.rail{display:none}
-  .next{padding-top:56px}.next>.totop{display:inline-flex;margin-bottom:clamp(56px,8vw,72px)}
   .chapters section>.label{display:block;margin:0 0 14px;opacity:var(--soft)}
 }
 @media(prefers-reduced-motion:reduce){#case .deck figure{position:static}}
