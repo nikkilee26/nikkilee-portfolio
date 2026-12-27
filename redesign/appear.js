@@ -1,11 +1,11 @@
-import { $$, calm } from './core.js?v=2026-12-26f';
+import { $$, calm } from './core.js?v=2026-12-26g';
 
 /* ---------- everything arrives as you scroll to it: once, and in reading order ---------- */
 // 'up' lifts and fades a block of text, 'pic' does the same with a slight zoom, 'head' raises a heading word by word from behind a hidden edge
 const KINDS = {
-  head: '.chapters h2, .bar h2, .chapters .sub-h',
+  head: '.chapters h2, .bar h2, .next > h2, .chapters .sub-h',
   pic: '#photo, .pic, .tour video, .flows video, .trio img, .board img, .plain img, .chapters figure > img, .chapters figure > video, .next .shot',
-  up: '.mine, .rail li, .rail .totop, .glance > *, .bar > .pill, .bar > .totop, .tour li, .flows figure > div, .chapters section > .label, .chapters section > p:not(.insight), .chapters .rows > *, .quotes blockquote, figcaption:not(.piece figcaption), .next .cap, .next .pair h3, footer > div',
+  up: '.mine, .rail li, .rail .totop, .glance > *, .bar > .pill, .next > .totop, .tour li, .flows figure > div, .chapters section > .label, .chapters section > p:not(.insight), .chapters .rows > *, .quotes blockquote, figcaption:not(.piece figcaption), .next .cap, .next .pair h3, footer > div',
 };
 export function appear() {
   if (calm || !('IntersectionObserver' in window)) return;
