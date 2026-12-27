@@ -1,6 +1,6 @@
-import { $, $$, calm, clamp, span, mix, inOut, out, split, lineBreaks, at, run } from './core.js?v=2026-12-26e';
-import { appear } from './appear.js?v=2026-12-26e';
-import { arrow, loops } from './covers.js?v=2026-12-26e';
+import { $, $$, calm, clamp, span, mix, inOut, out, split, lineBreaks, at, run } from './core.js?v=2026-12-26f';
+import { appear } from './appear.js?v=2026-12-26f';
+import { arrow, loops } from './covers.js?v=2026-12-26f';
 
 const rows = $$('#rail li').map(li => ({ li, letters: split($('button span', li)) }));
 const cases = $$('.case').map(el => ({ el, cap: $('.cap', el), shot: $('.shot', el), img: $('.crop>video', el), copy: $('.copy', el), text: $('.copy', el).textContent.trim(), name: $('.name', el), letters: split($('.name span', el)) }));

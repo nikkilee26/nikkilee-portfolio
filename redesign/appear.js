@@ -1,4 +1,4 @@
-import { $$, calm } from './core.js?v=2026-12-26e';
+import { $$, calm } from './core.js?v=2026-12-26f';
 
 /* ---------- everything arrives as you scroll to it: once, and in reading order ---------- */
 // 'up' lifts and fades a block of text, 'pic' does the same with a slight zoom, 'head' raises a heading word by word from behind a hidden edge
