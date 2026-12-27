@@ -1,6 +1,6 @@
-import { $, calm, span, at, isPhone, run, enterPage } from './core.js?v=2026-12-26h';
-import { appear } from './appear.js?v=2026-12-26h';
-import { para, light } from './reveal.js?v=2026-12-26h';
+import { $, calm, span, at, isPhone, run, enterPage } from './core.js?v=2026-12-26i';
+import { appear } from './appear.js?v=2026-12-26i';
+import { para, light } from './reveal.js?v=2026-12-26i';
 
 /* ---------- about: text wipes from gold to green, in step with the scroll ---------- */
 const me = $('#me'), words = $('#words');

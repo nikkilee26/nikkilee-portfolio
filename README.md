@@ -37,4 +37,4 @@ The site has no build step. You can edit the HTML, CSS, and JavaScript directly.
 
 Portfolio website updates
 
-The redesign's styles and scripts are loaded with a version, such as `site.css?v=2026-12-26h`. Change that version everywhere it appears (six pages, and the imports in `redesign/*.js`) whenever one of those files changes, so visitors never get a new page with old styles.
+The redesign's styles and scripts are loaded with a version, such as `site.css?v=2026-12-26i`. Change that version everywhere it appears (six pages, and the imports in `redesign/*.js`) whenever one of those files changes, so visitors never get a new page with old styles.
