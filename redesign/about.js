@@ -1,6 +1,6 @@
-import { $, calm, span, at, run, enterPage } from './core.js?v=2026-12-26g';
-import { appear } from './appear.js?v=2026-12-26g';
-import { para, light } from './reveal.js?v=2026-12-26g';
+import { $, calm, span, at, isPhone, run, enterPage } from './core.js?v=2026-12-26h';
+import { appear } from './appear.js?v=2026-12-26h';
+import { para, light } from './reveal.js?v=2026-12-26h';
 
 /* ---------- about: text wipes from gold to green, in step with the scroll ---------- */
 const me = $('#me'), words = $('#words');
@@ -9,7 +9,8 @@ const paras = [para($('p', words), 37), para(more, 0)];
 function measureMe() {
   H = innerHeight;
   const [a, b] = paras;
-  a.start = 0; a.end = Math.max(at(a.el) + a.el.offsetHeight - H * .36, 260);
+  // phones: the paragraph ends the first screen, so it fills with the first flick and is done by the time it is two thirds of the way down
+  a.start = 0; a.end = isPhone() ? Math.max(at(a.el) + a.el.offsetHeight - H * .66, 160) : Math.max(at(a.el) + a.el.offsetHeight - H * .36, 260);
   b.start = at(b.el) - H * .84; b.end = at(b.el) + b.el.offsetHeight - H * .52;
   photoY = at(photo);
 }

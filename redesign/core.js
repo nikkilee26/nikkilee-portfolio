@@ -55,6 +55,7 @@ function drawNav(dt) {
 const foot = split($('footer h2 span'));
 function drawFoot() {
   const r = $('footer').getBoundingClientRect().top / innerHeight;
+  document.documentElement.classList.toggle('foot', r < 1);   // Safari shows the page's own colour behind its toolbar, so it turns the footer's colour with it
   if (r > 1) return;
   foot.forEach((l, i) => {
     const e = calm ? 1 : out(span(1 - r, .1 + i * .008, .4 + i * .008));
