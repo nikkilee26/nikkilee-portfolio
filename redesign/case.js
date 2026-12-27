@@ -1,7 +1,7 @@
-import { $, $$, calm, at, isPhone, run, enterPage } from './core.js?v=2026-12-26j';
-import { appear } from './appear.js?v=2026-12-26j';
-import { arrow, loops } from './covers.js?v=2026-12-26j';
-import { para, light } from './reveal.js?v=2026-12-26j';
+import { $, $$, calm, at, isPhone, run, enterPage } from './core.js?v=2026-12-26k';
+import { appear } from './appear.js?v=2026-12-26k';
+import { arrow, loops } from './covers.js?v=2026-12-26k';
+import { para, light } from './reveal.js?v=2026-12-26k';
 
 /* ---------- case studies: chapter list, video chapters, the insight line and the next-project covers ---------- */
 const page = $('#case'), steps = $$('.shot').map(arrow);
