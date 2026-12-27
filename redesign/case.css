@@ -163,8 +163,8 @@ h3{margin:0}
   .flows figure{display:block}.flows h3{margin-top:18px}.flows .pill{height:46px;padding:0 15px;font-size:14px;white-space:nowrap}
   #case .chapters .duo img{width:100%}.duo{column-gap:18px}
   #case .weigh>*{grid-template-columns:1fr;row-gap:12px}  .stage{margin-inline:calc(var(--pad)*-1);aspect-ratio:1/1}.stage img{width:78%}.stage img:first-child{left:-6%;top:9%}.stage img:last-child{right:-6%;top:46%}
-  .flows .bar{flex-direction:column;align-items:flex-start}
-  .tour{display:flex;flex-direction:column}.tour .bar{display:contents}.tour h2{margin-bottom:20px}.tour .pill{order:1;align-self:flex-start;margin-top:14px}   /* the prototype button follows the words */
+  :is(.flows,.tour){display:flex;flex-direction:column}:is(.flows,.tour) .bar{display:contents}:is(.flows,.tour) h2{margin-bottom:20px}
+  .bar>.pill{order:1;align-self:flex-start;margin-top:14px}.flows .bar>.pill{margin-top:32px}   /* the prototype button follows the words */
   .tour video{margin-inline:calc(var(--pad)*-1);width:100vw!important;max-width:none}
   /* phones: five short bars under the film, and only the words for the part that is playing. Tap a bar or swipe to change part */
   .tour ol{gap:6px;margin-top:6px!important;position:relative;height:112px;touch-action:pan-y}.tour video{touch-action:pan-y}
