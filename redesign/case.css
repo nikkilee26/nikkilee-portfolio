@@ -165,7 +165,13 @@ h3{margin:0}
   #case .weigh>*{grid-template-columns:1fr;row-gap:12px}  .stage{margin-inline:calc(var(--pad)*-1);aspect-ratio:1/1}.stage img{width:78%}.stage img:first-child{left:-6%;top:9%}.stage img:last-child{right:-6%;top:46%}
   .flows .bar,.tour .bar{flex-direction:column;align-items:flex-start}
   .tour video{margin-inline:calc(var(--pad)*-1);width:100vw!important;max-width:none}
-  .tour ol{grid-template-columns:1fr;gap:0;margin-top:20px!important}.tour button{padding:12px 0 14px}.tour button span{margin-top:3px}
+  /* phones: five short bars under the film, and only the words for the part that is playing. Tap a bar or swipe to change part */
+  .tour ol{gap:6px;margin-top:6px!important;position:relative;height:112px;touch-action:pan-y}.tour video{touch-action:pan-y}
+  .tour button{position:static;display:grid;align-content:start;height:44px;padding:16px 0 0;opacity:1}
+  .tour button::before,.tour i{position:static;grid-area:1/1;height:2px}.tour .past i{transform:none}
+  .tour strong,.tour button span{position:absolute;left:0;right:0;margin:0;pointer-events:none;opacity:0;translate:14px 0;transition:opacity .2s,translate 0s .2s}
+  .tour strong{top:40px;font-size:26px}.tour button span{top:75px}
+  .tour .now strong,.tour .now span{opacity:1;translate:none;transition:opacity .45s .15s,translate .6s .15s var(--ease)}
   body{--col:auto}.pair{grid-template-columns:1fr}
   :is(.rows:not(.plot,.stats)>*,:is(.deck,.plain) figcaption)>:last-child{margin-top:0}
   .rows{gap:26px}.rows>*,:is(.deck,.plain) figcaption{grid-template-columns:1fr;row-gap:6px}

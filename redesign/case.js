@@ -1,7 +1,7 @@
-import { $, $$, calm, at, run, enterPage } from './core.js?v=2026-12-26i';
-import { appear } from './appear.js?v=2026-12-26i';
-import { arrow, loops } from './covers.js?v=2026-12-26i';
-import { para, light } from './reveal.js?v=2026-12-26i';
+import { $, $$, calm, at, isPhone, run, enterPage } from './core.js?v=2026-12-26j';
+import { appear } from './appear.js?v=2026-12-26j';
+import { arrow, loops } from './covers.js?v=2026-12-26j';
+import { para, light } from './reveal.js?v=2026-12-26j';
 
 /* ---------- case studies: chapter list, video chapters, the insight line and the next-project covers ---------- */
 const page = $('#case'), steps = $$('.shot').map(arrow);
@@ -10,12 +10,25 @@ loops($$('video', page));
 // video chapters: click to jump, and a line that fills as each part plays
 const film = $('#tour'), parts = $$('.tour button').map(el => ({ el, from: +el.dataset.t }));
 parts.forEach(p => p.el.addEventListener('click', () => { film.currentTime = p.from; film.play().catch(() => {}); }));
+// phones show one part at a time, so a sideways swipe on the film or its words moves to the next or the last one
+if (film) [film, $('.tour ol')].forEach(el => {
+  let s = null;
+  el.addEventListener('touchstart', e => { const t = e.touches[0]; s = isPhone() && e.touches.length === 1 && t.clientX > 24 ? { x: t.clientX, y: t.clientY } : null; }, { passive: true });
+  el.addEventListener('touchend', e => {
+    if (!s) return;
+    const t = e.changedTouches[0], dx = t.clientX - s.x, dy = t.clientY - s.y; s = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    const n = parts.length, i = parts.findLastIndex(p => film.currentTime >= p.from);
+    parts[(i + (dx < 0 ? 1 : -1) + n) % n].el.click();
+  }, { passive: true });
+});
 function drawFilm() {
   if (!film) return;
   const t = film.currentTime, end = film.duration || 30;
   parts.forEach((p, i) => {
     const to = parts[i + 1]?.from ?? end, on = t >= p.from && t < to;
-    p.el.classList.toggle('now', on);
+    p.el.classList.toggle('now', on); p.el.classList.toggle('past', t >= to);
+    if (on !== p.on) { p.on = on; p.el.toggleAttribute('aria-current', on); }
     p.el.style.setProperty('--p', on ? ((t - p.from) / (to - p.from)).toFixed(3) : 0);
   });
 }

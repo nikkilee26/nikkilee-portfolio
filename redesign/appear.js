@@ -1,4 +1,4 @@
-import { $$, calm, isPhone } from './core.js?v=2026-12-26i';
+import { $$, calm, isPhone } from './core.js?v=2026-12-26j';
 
 /* ---------- everything arrives as you scroll to it: once, and in reading order ---------- */
 // 'up' lifts and fades a block of text, 'pic' does the same with a slight zoom, 'head' raises a heading word by word from behind a hidden edge
@@ -9,7 +9,7 @@ const KINDS = {
 };
 export function appear() {
   if (calm || !('IntersectionObserver' in window)) return;
-  if (isPhone()) { KINDS.pic = KINDS.pic.replace('#photo, ', '') + ', .piece img'; KINDS.up += ', .piece figcaption'; }   // on phones Play is a plain column, on wider screens play.js brings the art in. The portrait on About is simply already there, so a fast flick never catches it arriving
+  if (isPhone()) { KINDS.pic = KINDS.pic.replace('#photo, ', '') + ', .piece img'; KINDS.up = KINDS.up.replace('.tour li', '.tour ol') + ', .piece figcaption'; }   // on phones Play is a plain column, on wider screens play.js brings the art in. The portrait on About is simply already there, so a fast flick never catches it arriving
   const items = [];
   for (const kind in KINDS) $$(KINDS[kind]).forEach(el => {
     if (kind === 'head') el.childNodes.forEach(n => {      // each word gets its own window
