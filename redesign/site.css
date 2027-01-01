@@ -172,6 +172,7 @@ footer div p+*{display:inline-block;margin-top:16px}
 #email{display:inline-flex;align-items:center;gap:10px;letter-spacing:-.02em;padding:6px 0;margin-block:10px -6px!important}
 #email svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.8;transition:opacity .3s}
 #email:hover svg{opacity:1}
+#email .line{margin-bottom:-3px}@media(hover:hover){#email:hover .line{background-size:100% 1px}}   /* same underline as LinkedIn, also when the pointer is on the icon */
 /* the two sheets shrink away while the tick draws itself, then "Copied" slides out from behind it; the same in reverse */
 #email .sheets,#email .tick{transform-origin:12px 12px;transition:transform .5s var(--ease),opacity .3s,stroke-dashoffset .5s var(--ease)}
 #email .tick{stroke-dasharray:22;stroke-dashoffset:22;opacity:0}

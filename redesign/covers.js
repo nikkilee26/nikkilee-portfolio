@@ -1,4 +1,4 @@
-import { $$, calm } from './core.js?v=2026-12-26l';
+import { $$, calm } from './core.js?v=2027-01-01a';
 
 /* ---------- project covers: the arrow circle that follows the cursor ---------- */
 /* it trails the cursor over an image, and rests where Figma has it for touch and keyboard. Call the returned step every frame */
